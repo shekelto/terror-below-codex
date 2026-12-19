@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Terror Below — Player Codex</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0d0c0a;
+      --bg-panel: #161411;
+      --bg-card: #1d1a15;
+      --bg-card-hover: #25211b;
+      --gold: #c9a24b;
+      --gold-bright: #e4c377;
+      --gold-border: rgba(201, 162, 75, 0.24);
+      --gold-border-strong: rgba(201, 162, 75, 0.55);
+      --parchment-bg: #f3e8d2;
+      --parchment-ink: #2b1e12;
+      --crimson: #cc2929;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse at top, rgba(201, 162, 75, 0.08), transparent 55%),
+        radial-gradient(ellipse at bottom right, rgba(139, 38, 38, 0.06), transparent 50%);
+      color: #e6dfd3;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+
+    .font-crpg {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+
+    .font-parchment {
+      font-family: 'Crimson Pro', Georgia, serif;
+    }
+
+    .crpg-panel {
+      background: linear-gradient(180deg, rgba(26, 23, 19, 0.96) 0%, rgba(18, 16, 13, 0.98) 100%);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(228, 195, 119, 0.08);
+    }
+
+    .crpg-card {
+      background: rgba(29, 26, 21, 0.88);
+      border: 1px solid rgba(201, 162, 75, 0.16);
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .crpg-card:hover {
+      background: rgba(38, 34, 27, 0.96);
+      border-color: rgba(201, 162, 75, 0.42);
+    }
+
+    .crpg-card-selected {
+      background: linear-gradient(90deg, rgba(201, 162, 75, 0.16) 0%, rgba(29, 26, 21, 0.95) 100%);
+      border-color: var(--gold-border-strong);
+      box-shadow: inset 3px 0 0 var(--gold);
+    }
+
+    .parchment-sheet {
+      background: linear-gradient(180deg, #f6ecd7 0%, #ede0c4 100%);
+      color: var(--parchment-ink);
+      border: 1px solid #b89a67;
+      box-shadow: inset 0 0 40px rgba(122, 87, 42, 0.16), 0 14px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .badge-updated {
+      background: rgba(185, 28, 28, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .nav-tab {
+      color: #a89f91;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: #f3ead8;
+      background-color: rgba(201, 162, 75, 0.06);
+    }
+
+    .nav-tab-active {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold);
+      background-color: rgba(201, 162, 75, 0.1);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(201, 162, 75, 0.3);
+      border-radius: 3px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(201, 162, 75, 0.55);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-700/40 selection:text-amber-100">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-amber-500/20 bg-[#0f0e0c]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand / Campaign Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-lg border border-amber-500/40 bg-gradient-to-br from-amber-900/50 to-stone-900 flex items-center justify-center shrink-0">
+            <i data-lucide="book-marked" class="w-5 h-5 text-amber-400"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-crpg text-lg sm:text-xl font-bold text-amber-200 tracking-wide truncate">The Terror Below</h1>
+              <span class="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Player Codex</span>
+            </div>
+            <p class="text-xs text-stone-400 truncate">The B-Team · Spoiler-Free Party Journal · Updated through Session 14</p>
+          </div>
+        </div>
+
+        <!-- Global Search & S14 Toggle -->
+        <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+          <div class="relative flex-1 sm:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="global-search-input"
+              type="text"
+              placeholder="Search quests, NPCs, PCs, handouts, lore..."
+              autocomplete="off"
+              class="w-full pl-9 pr-8 py-2 text-sm rounded-lg bg-[#1a1713] border border-amber-500/25 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400/70 transition"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              aria-label="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-200"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="search-results-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-96 overflow-y-auto custom-scroll rounded-lg crpg-panel z-50 divide-y divide-amber-500/15"></div>
+          </div>
+
+          <button
+            id="s14-filter-btn"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition shrink-0 bg-[#1a1713] border-red-500/30 text-red-300 hover:bg-red-950/40"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Session 14 Updates</span>
+            <span id="s14-count-pill" class="ml-0.5 px-1.5 py-0.5 rounded bg-red-900/50 text-red-200 text-[10px]"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary CRPG Navigation Tabs -->
+      <nav aria-label="Codex sections" class="flex items-center gap-1 mt-3 -mb-3 overflow-x-auto custom-scroll">
+        <button type="button" data-tab="quests" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap rounded-t-md">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>Quests &amp; Mysteries</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-stone-800/90 text-stone-300">22</span>
+        </button>
+        <button type="button" data-tab="npcs" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap rounded-t-md">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>NPCs</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-stone-800/90 text-stone-300">21</span>
+        </button>
+        <button type="button" data-tab="handouts" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap rounded-t-md">
+          <i data-lucide="map" class="w-4 h-4"></i>
+          <span>Handouts &amp; Maps</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-stone-800/90 text-stone-300">18</span>
+        </button>
+        <button type="button" data-tab="lore" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap rounded-t-md">
+          <i data-lucide="landmark" class="w-4 h-4"></i>
+          <span>World Lore</span>
+        </button>
+        <button type="button" data-tab="bestiary" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap rounded-t-md">
+          <i data-lucide="skull" class="w-4 h-4"></i>
+          <span>Bestiary</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-stone-800/90 text-stone-300">24</span>
+        </button>
+        <button type="button" data-tab="chronicles" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap rounded-t-md">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>Party Chronicles</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-stone-800/90 text-stone-300">6</span>
+        </button>
+        <button type="button" data-tab="reminders" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap rounded-t-md">
+          <i data-lucide="backpack" class="w-4 h-4"></i>
+          <span>Reminders &amp; Notes</span>
+          <span id="reminders-count-badge" class="text-[11px] px-1.5 py-0.5 rounded bg-stone-800/90 text-stone-300">7</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-main" class="max-w-7xl mx-auto px-4 sm:px-6 py-5"></main>
+
+  <!-- Handout / Map Inspection Modal -->
+  <div id="handout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="handout-modal-content" class="w-full max-w-3xl max-h-[88vh] overflow-y-auto custom-scroll rounded-xl crpg-panel p-5 sm:p-6 relative"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED CAMPAIGN DATA — STRICTLY SPOILER-FREE (Session 14 Player Codex)
+    // =========================================================================
+
+    const HANDOUTS = [
+      {
+        id: 'h-1',
+        code: 'Handout #1',
+        title: 'Milborne Village Map',
+        category: 'maps',
+        session: 'Session 2',
+        foundWhere: 'Shared upon arriving in Milborne.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1vWZKjYApjm6YCF_FWW6419-earfby8h4/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-2',
+        code: 'Handout #2',
+        title: 'Thurmaster Village Map',
+        category: 'maps',
+        session: 'Session 2',
+        foundWhere: 'Shared upon reaching Thurmaster.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1n45X0EB0bhD8L43rmS49-FR45Ke7zvzM/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-3-5',
+        code: 'Handout #3.5',
+        title: 'Haranshire Regional Map',
+        category: 'maps',
+        session: 'Session 2',
+        foundWhere: 'Shared as regional map upon arriving in Haranshire.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1_puNiS_ATAUSst_u4pCgZVufvUZx__l2/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-4',
+        code: 'Handout #4',
+        title: "Old Grizzler's Map of Garlstone Mines",
+        category: 'maps',
+        session: 'Session 2',
+        foundWhere: 'Received from Old Grizzler at The Silver Crown tavern in Milborne.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1ljKEr2OrJu6Dbzp60Cz63MYKHJxbCneE/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-9',
+        code: 'Handout #9',
+        title: "Kanthus's Letter to Lord Lothar Parlfray",
+        category: 'documents',
+        session: 'Session 13',
+        foundWhere: 'Found inside the 150 GP emerald-set silver scroll case buried in dried tar at the Gleaming Glade.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1hLsfGeveUHxOAIKHAflyu9ioIhxqrfUF/view?usp=drivesdk',
+        transcription: 'My Lord Lothar,\n\nMy messenger should be followed shortly by your squire, the Lady Arlis, and all but six of our men-at-arms. They will join you on the fringes of the Hardlow Woods to deal with the menace therein. The others I shall leave as guards at Spire Keep. We have suffered attacks by orcs this last week and I would not care to leave the place undefended. Brother Seamrian will remain as a spellcaster, and Sir Leomar will command the garrison which remains. I shall be at your side within two days and a night.\n\nYour humble servant,\nKanthus'
+      },
+      {
+        id: 'h-F',
+        code: 'Handout #F',
+        title: "Father Zorgoth's Journal",
+        category: 'documents',
+        session: 'Session 13',
+        foundWhere: 'Found beneath the collapsed stone house at the Gleaming Glade.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1ETDNu9pDPOUfJuAki0n8Yr0KJIaBaNPZ/view?usp=drivesdk',
+        transcription: 'The 13th Day of the Waning Moon.\nAll praise to the Lord of Bones. Death comes for everyone, and we are his holy hands.\n\nThis morning in the Hardlow Woods, my followers prepared the stone altar. Their devotion brings joy to my dark heart. We captured a farmer today—a dirty, weak fool who walked into our holy woods. Tonight, we will cut his throat and give his blood to Myrkul. His death will give power to our god.\n\nSoon, we will claim the greatest prize: the Rose Stone.\n\nThat stone disgusts me. It carries the sickening magic of the life goddess, giving weak farmers false hope against the dark. But the stupid orcs stole it and dragged it into the rocky canyon. They tried to use its magic to heal their wounds, but the pure magic burned them instead. Fools.\n\nMyrkul gave us a holy promise: we will twist that stone. We will break its light, corrupt its heart, and turn it into a beacon of death. When we finish, the dead will rise from their graves and march for our Lord.\n\nThe sacrifice will give us the dark power we need. Soon, we will be ready to storm the orc camp, take the Rose Stone for ourselves, and bury the living in the dirt.'
+      },
+      {
+        id: 'h-E',
+        code: 'Handout #E',
+        title: 'The Gleaming Glade Poem',
+        category: 'documents',
+        session: 'Session 10',
+        foundWhere: 'Received from Brother Lafayer at Milborne Chapel (copied from Parlfray\'s Keep archives).',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1CoKD-Xo1HAgwKr1vWr_xfONg_gLqZEmS/view?usp=drivesdk',
+        transcription: 'Where Hardlow\'s hem meets the Great Rock\'s knee,\nAnd the north-west wind bites cold and free,\nLook not for the sun in the canopy\'s height,\nBut for the grass that glows with a ghostly light.\n\nLong ago when the Bone-Lord\'s breath,\nChoked the woods with a harvest of death,\nA Parlfray stood with a shield of gold,\nTo break the grip of the Reaper\'s hold.\n\nSteel met shadow and blood met bone,\nTill the Paladin stood in the glade alone.\nHe shattered the skull, he silenced the prayer,\nBut the taint of Myrkul lingered there.\n\nThe hero suffered a scar that goes deep,\nAnd the blight was left in a restless sleep.\nCross the forest, with the dale on your left,\nTo the silvered scar... where remains a dark heft.'
+      },
+      {
+        id: 'h-M',
+        code: 'Handout #M',
+        title: "Dead Pilgrim Guards' Message",
+        category: 'documents',
+        session: 'Session 7',
+        foundWhere: 'Found smeared in blood in the mud beside the slain Lathander guards on Howler\'s Moor.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1-fWLR7aOhPWLH2pWAEof0XmQA3DnhacK/view?usp=drivesdk',
+        transcription: 'pilgrims taken\nthe ravens\nlike children\nwe were so tired'
+      },
+      {
+        id: 'h-N',
+        code: 'Handout #N',
+        title: 'The Curse of Lothar (Chapel Stained-Glass Window)',
+        category: 'documents',
+        session: 'Session 10',
+        foundWhere: 'Shown to the party by Brother Lafayer and Brother Semheis inside Milborne Chapel.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1i0PZsww9CcTf4eHqKLHCZwTHvlIQED1n/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-I',
+        code: 'Handout #I',
+        title: 'Aarakocra Families of Featherfall Ledge',
+        category: 'documents',
+        session: 'Session 10',
+        foundWhere: 'Shared by Shiraz the Ranger at Eelhold Lake after the binding ritual.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1p04fpoNsmFS43NOab5_cl1taClXgjSqt/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-3',
+        code: 'Handout #3',
+        title: 'Haranshire Folklore & Regional Details',
+        category: 'reports',
+        session: 'Session 2',
+        foundWhere: 'Collected from locals in Milborne upon arriving in Haranshire.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1FiQ2YvvFsFpPmZ_rYFsXX4yt1QRaianF/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-7',
+        code: 'Handout #7',
+        title: 'Sage Report about the Ring (Aide Memoire No. 007)',
+        category: 'reports',
+        session: 'Session 7',
+        foundWhere: 'Received via Tauster at his tower in Thurmaster (sent from Waterdeep).',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1QWqvdgbXg2G2gxTvmWTaxC2ZGxgpPFxu/view?usp=drivesdk',
+        transcription: 'THE WATCHFUL ORDER OF MAGISTS & PROTECTORS - CITY OF WATERDEEP\nFrom the Scriptorium of the Arcanum. Date: 23 Eleasias, 1489 DR\nSubject: Analysis of Underdark-Affiliated Artifact.\n\nMost Notable Recipients:\nWith regard to the artifact you entrusted to my analysis, I write to formally record my findings. To be completely forthcoming, I cannot identify this item with absolute precision. However, the central runic element unmistakably depicts Elemental Water. This specific runic form is a variant related to that of deep Underdark races, but it is, subtly, different from those with which I am acquainted. It is not of Drow, nor of the deep dwarves, nor of the Svirfneblin, yet it exhibits similarities to all of them.\n\nLikewise, the concentric circular pattern element is a magical rune of control, again akin to Underdark symbols—but not precisely identical to any known to me. The significance of the dark circle escapes my understanding; I have found no precedent or meaning for this particular sigil. It may represent the creators of the mysterious water ring. Then again, it may not. Sagecraft is, alas, an exalted but not an exact science.\n\nI remain your most humble servant,\nKaronius, MAGISTER ARCANUM'
+      },
+      {
+        id: 'h-O',
+        code: 'Handout #O',
+        title: "Sage Report on Maxim's Blood (Anomaly #042)",
+        category: 'reports',
+        session: 'Session 7',
+        foundWhere: 'Received via Tauster at his tower in Thurmaster (Waterdeep blood assay by Master Alchemist Vaelen).',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1h224U7UVp2k37WN5ZxFGB23bjCGp6PVg/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-T',
+        code: 'Handout #T',
+        title: 'Great Rock Dale Scouting Report',
+        category: 'reports',
+        session: 'Post-Session 13 Interlude',
+        foundWhere: 'Scouted from the southern cliff rim of Great Rock Dale by Bygul and Gwaun\'s hawk.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/15_d97sNipR_jpW3re94RDBFwX9LhCcLf/view?usp=drive_link',
+        transcription: 'Familiar scouting along the southern cliff rim of the Great Rock Dale revealed:\n1. A band of heavy orcs cut down to the last warrior by towering bugbears working in coordination with disciplined Iron Phalanx hobgoblin archers perched on high boulders and flanks, leaving no visible orc camps in the southern basin.\n2. Surviving bugbears and hobgoblins marching to a fortified western cliffside camp under construction, where dozens of enslaved goblins haul logs and stone under whips to build a sharpened timber-and-stone palisade and lashed wooden cranes (center of yard obscured by walls and haze).\n3. A heavy patrol moving closer to the party\'s rim made up of bugbear brutes, agile boulder-vaulting bugbear hunters with longbows, and a massive battle-scarred bugbear huntmaster riding an enormous cave bear.'
+      },
+      {
+        id: 'h-5',
+        code: 'Handout #5',
+        title: 'Iron Phalanx Hobgoblin Shield',
+        category: 'artifacts',
+        session: 'Sessions 3–4',
+        foundWhere: 'Recovered from the hobgoblin ambushers along Hog Brook and brought to Garyld in Milborne.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1dHmPS9doHLTYIWT4oqCiCevh13AmFYm6/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-6',
+        code: 'Handout #6',
+        title: 'The Broken Goblin Water Ring',
+        category: 'artifacts',
+        session: 'Sessions 5–7',
+        foundWhere: 'Acquired from Moon Ring goblin shaman Burukkleyet in trade for the Polarizing Piton (carried by Val).',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/1jG2VHcoMhLr_ja2ibTQvV2Z2STc_ZiQ4/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-C',
+        code: 'Handout #C',
+        title: "Zhentarim Coin from Howler's Moor",
+        category: 'artifacts',
+        session: 'Session 7',
+        foundWhere: 'Found by Yul in the muddy gravel at the Howler\'s Moor pilgrim ambush site.',
+        updated: false,
+        driveUrl: 'https://drive.google.com/file/d/13jZ_PathUit_UJNJKYziMknst9144elC/view?usp=drivesdk',
+        transcription: null
+      },
+      {
+        id: 'h-U',
+        code: 'Handout #U',
+        title: 'Charm: Mark of the Rising Dawn',
+        category: 'artifacts',
+        session: 'Session 14',
+        foundWhere: 'Received by all 6 PCs from Brother Lafayer and Brother Semheis at Milborne Chapel upon presenting the Star of Lathander.',
+        updated: true,
+        driveUrl: 'https://drive.google.com/file/d/1xBGayqcnACxBKNH5iNMYaOiRRXn3Kqpf/view?usp=drivesdk',
+        transcription: 'Glowing golden sunburst mark etched onto each hero\'s fingertips when Brother Lafayer pressed the warm Star of Lathander to their bare skin during the Dawnbringer\'s Blessing ceremony; single-use supernatural divine charm (vanishes once expended).'
+      }
+    ];
+
+    const QUESTS = [
+      {
+        id: 'q-spire',
+        status: 'active',
+        updated: true,
+        title: 'The Lost Solar Spire of Spire Keep',
+        sessions: 'Sessions 10, 13–14',
+        giver: 'Brother Lafayer (Milborne Chapel; following Aruku\'s pledge to reunite both halves of DawnFury)',
+        goal: 'Uncover the location and fate of Spire Keep deep in Thornwood to recover the Solar Spire—the lost electrum hilt that joins with the Star of Lathander to reforge DawnFury.',
+        progress: 'Persuading Brother Lafayer and showing him Letter to Lothar confirmed Spire Keep was House Parlfray\'s ancestral stronghold deep in Thornwood (where Lafayer\'s grandfather Father Janos guarded the Solar Spire for 130 years). When the keep mysteriously fell 70 winters ago, sole survivor Count Elman ("Elmer") Parlfray outlawed speaking of or visiting the ruin.',
+        nextSteps: 'Ask Count Sandior Parlfray at Parlfray\'s Keep for permission and details on Spire Keep.',
+        linkedHandouts: ['h-9'],
+        externalLinks: [
+          { label: 'Star of Lathander', url: 'https://drive.google.com/file/d/1ZInz0kXAcVYzTZly-AVYY1qs3_YpQJ2C/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'q-rosestone',
+        status: 'active',
+        updated: false,
+        title: 'The Fate of the Stolen Rosestone',
+        sessions: 'Sessions 10, 13 & Great Rock Dale Interlude',
+        giver: 'Milborne Chapel History & Father Zorgoth\'s Journal',
+        goal: 'Determine whether Chauntea\'s sacred Rosestone still lies inside the Great Rock Dale.',
+        progress: 'Two centuries ago, orcs stole Chauntea\'s Rosestone and dragged it into the rocky canyon (Great Rock Dale), where its pure healing magic burned them. Scouting the southern Great Rock Dale from the 200-foot cliff rim with Bygul and Gwaun\'s hawk revealed a band of heavy orcs cut down in a coordinated ambush by bugbears and Iron Phalanx hobgoblins, with no other orc camps or patrols visible in that southern stretch. The victors now hold a fortified western camp under construction guarded by heavy bugbear patrols.',
+        nextSteps: 'Decide whether to risk pushing deeper into the Dale for the Rosestone or pursue another lead first.',
+        linkedHandouts: ['h-F', 'h-N', 'h-T', 'h-3-5'],
+        externalLinks: [
+          { label: 'Camp Under Construction in GRD', url: 'https://drive.google.com/file/d/15_d97sNipR_jpW3re94RDBFwX9LhCcLf/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'q-jelenneth',
+        status: 'active',
+        updated: true,
+        title: 'Find Jelenneth, the Missing Apprentice',
+        sessions: 'Sessions 2–4, 6–7, 14',
+        giver: 'Tauster the Wizard in Thurmaster (10 GP each upfront; 50 GP each upon her return; also sought by her father Haldelar and fiance Andren)',
+        goal: 'Discover what happened to Jelenneth after she vanished from a locked room at the Baron of Mutton in Milborne.',
+        progress: 'Searched her herb-foraging grounds along Hog Brook with Kuiper; Oleanne had not seen her and agreed to have her forest animals watch for Jelenneth using her locket portrait; Garyld\'s scouts toward Harlaton found nothing. Checking in with Andren at the Baron of Mutton in Session 14 confirmed official town searches have been called off with no news; Andren is pinning his hopes on The B-Team.',
+        nextSteps: 'Follow new leads tied to spellcaster abductions around Haranshire.',
+        linkedHandouts: ['h-1', 'h-2'],
+        externalLinks: []
+      },
+      {
+        id: 'q-maxim',
+        status: 'active',
+        updated: true,
+        title: "Maxim's Bloodline & Great-Uncle Torsky's Cabin",
+        sessions: 'Sessions 3–4, 6–10, 14',
+        giver: 'Kuiper and Davis & Olga Krynen (Krynen\'s Farm)',
+        goal: 'Locate the origin of 14-year-old Maxim\'s werebear transformations to help him control or cure the condition.',
+        progress: 'Following Sage Report on Maxim\'s Blood and directions from Dirkaster and Old Grizzler, hiked five hours from Milborne past shrinking Harlaton to Torsky Krynen\'s ruined hillside cabin south of The Terraces. Scattered a panicked red-eyed rat swarm bursting from a chewed back-wall hole, descended a 15-foot slick rock chute on a rope into a glowing emerald-moss spring cavern, and slew three 6-foot-tall Feral Wererats who were cutting themselves to spill blood onto a grease-and-bone-defiled limestone altar beneath a silent, roaring green-fire spectral great bear.',
+        nextSteps: 'Speak with the spectral great bear and search the cavern and slain wererats (paused right as combat ended at 12:00 PM noon).',
+        linkedHandouts: ['h-O', 'h-3-5'],
+        externalLinks: [
+          { label: "Torsky's Hut", url: 'https://drive.google.com/file/d/1OLlDm_65sGU-5IGMDDKXor9xvu-Ns5Z-/view?usp=drivesdk' },
+          { label: "Outside Torsky's Hut", url: 'https://drive.google.com/file/d/18IW42pzZyXA26XaPcwBWt9-dtbe0kkG8/view?usp=drivesdk' },
+          { label: 'Rat Swarm Charge', url: 'https://drive.google.com/file/d/1JMOu65eqtF12Q8_4GjVhr9Sbeyhwxavi/view?usp=drivesdk' },
+          { label: "Feral Wererats at Torsky's Hut", url: 'https://drive.google.com/file/d/1j_BtxWpCs3u0U7s3UfgyoBb6ytUBu3Vl/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'q-featherfall',
+        status: 'active',
+        updated: false,
+        title: 'The Estranged Aarakocra of Featherfall',
+        sessions: 'Sessions 9–10',
+        giver: 'Shiraz the Ranger (Eelhold)',
+        goal: 'Climb or fly up the 300-foot cliffs of Featherfall (southwest Thornwood) to learn why the 8 Aarakocra refugees suddenly broke off their 10-year friendship with Shiraz.',
+        progress: 'Leaders Corvus and Nighthawk treated Shiraz coldly two weeks ago (while Kestrel looked unhappy about it), and Zephyr and Shriek told her not to return; three Aarakocra were seen gliding south toward Milborne ignoring the party.',
+        nextSteps: 'Reach Featherfall Ledge and speak with Kestrel or the other Aarakocra families.',
+        linkedHandouts: ['h-I', 'h-3-5'],
+        externalLinks: []
+      },
+      {
+        id: 'q-pilgrims',
+        status: 'active',
+        updated: false,
+        title: 'The Missing Lathander Pilgrims',
+        sessions: 'Sessions 6–7',
+        giver: 'Count Sandior Parlfray (Parlfray\'s Keep)',
+        goal: 'Find out who ambushed and kidnapped the holy delegation from Loudwater on Howler\'s Moor.',
+        progress: 'Found two slain Lathander guards and a dead horse (5 GP each and 1 healing potion collected for the initial search), plus a dying guard\'s note, large black Kenku feathers, canine and bird-like tracks swept clean heading south, and a dropped Zhentarim Coin. Searching Redwood turned up no trace.',
+        nextSteps: 'Track down the Kenku kidnappers or trace the Zhentarim coin connection.',
+        linkedHandouts: ['h-M', 'h-C', 'h-3-5'],
+        externalLinks: []
+      },
+      {
+        id: 'q-caravan',
+        status: 'active',
+        updated: false,
+        title: "Vaelish Greywind's Caravan Escort",
+        sessions: 'Sessions 7–9',
+        giver: 'Vaelish Greywind (agricultural merchant in Thurmaster; 15 GP each upon returning the signed shipping manifest)',
+        goal: 'Escort agricultural tools from Thurmaster to Milborne with junior trader Bramald and guards Rorik, Kaelen, and Tamm, then return the signed shipping manifest to Thurmaster to collect payment.',
+        progress: 'Safely delivered the cargo to Milborne after surviving a foggy Iron Phalanx night ambush at Krynen\'s Farm (Kaelen and Tamm fell in battle) and received the signed shipping manifest.',
+        nextSteps: 'Return to Thurmaster and redeem the signed shipping manifest with Vaelish Greywind or Squire Marlen to collect the 15 GP each reward.',
+        linkedHandouts: ['h-5'],
+        externalLinks: []
+      },
+      {
+        id: 'q-harper',
+        status: 'completed',
+        updated: false,
+        title: 'Harper Delivery to Thurmaster',
+        sessions: 'Sessions 1–2',
+        giver: 'Gordrenn (Harper merchant in Daggerford)',
+        goal: 'Deliver a sealed chest safely from Daggerford to Tauster in Thurmaster.',
+        progress: 'Defeated Carlanis\'s road bandits, delivered the chest to Tauster, and cashed the letter of credit with Squire Marlen.',
+        nextSteps: 'Completed — Reward: 30 GP each total.',
+        linkedHandouts: ['h-2'],
+        externalLinks: []
+      },
+      {
+        id: 'q-rescue-maxim',
+        status: 'completed',
+        updated: false,
+        title: 'Rescue Maxim in the Thornwood',
+        sessions: 'Sessions 3–4',
+        giver: 'Kuiper & Krynen Family',
+        goal: 'Capture the werebear boy alive and bring him home safely.',
+        progress: 'Subdued the panicked 9-foot werebear boy non-lethally with nets alongside Kuiper and Oleanne and brought him safely home to Krynen\'s Farm.',
+        nextSteps: 'Completed — Kept the 3 nets; left the 30 GP reward to fund Maxim\'s blood test.',
+        linkedHandouts: [],
+        externalLinks: []
+      },
+      {
+        id: 'q-new-mire',
+        status: 'completed',
+        updated: false,
+        title: 'The Expanding New Mire',
+        sessions: 'Sessions 4–9',
+        giver: 'Darius Carman & Local Farmers',
+        goal: 'Stop two years of mysterious farmland flooding in western Haranshire.',
+        progress: 'Tracked the flooding to a broken water ring worn by Moon Ring goblin shaman Burukkleyet, traded him a Polarizing Piton from Tauster for the ring, and handed Tauster\'s proof letter to Darius Carman.',
+        nextSteps: 'Completed — Earned 1,000 GP party gold, 50 GP each (45 GP for Val after a spilled-wine fine), plus 500 GP for Haldelar\'s town militia.',
+        linkedHandouts: ['h-6', 'h-7'],
+        externalLinks: [
+          { label: 'Polarizing Piton', url: 'https://drive.google.com/file/d/1JgkgfA3i4K7YcHzNmvI7fei4V0dYgWMU/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'q-eelhold',
+        status: 'completed',
+        updated: false,
+        title: 'Defend the Eelhold Binding Ritual',
+        sessions: 'Sessions 9–10',
+        giver: 'Pixie Queen Shenjurath & Shiraz',
+        goal: 'Guard the raft binding ritual on Eelhold Lake.',
+        progress: 'When the borrowed goblin ring\'s hidden curse hijacked the ritual and drove the Water Elemental berserk, slew three giant eels and the elemental.',
+        nextSteps: 'Completed — Earned Vorn\'s Fey Enlarge Mark, a Pixie Puff Charm, eel fillets, and a Glow Sack.',
+        linkedHandouts: ['h-6'],
+        externalLinks: []
+      },
+      {
+        id: 'q-star',
+        status: 'completed',
+        updated: true,
+        title: 'The Star of Lathander & Curse of Harlow Woods',
+        sessions: 'Sessions 6, 10–14',
+        giver: 'Brother Lafayer and Brother Semheis (Milborne Chapel)',
+        goal: 'Follow the Gleaming Glade Poem into Harlow Woods to recover the lost Star of Lathander and lift Father Zorgoth\'s curse.',
+        progress: 'Shattered Father Zorgoth\'s bone altar at The Gleaming Glade, destroyed Zorgoth and his undead vanguard to restore natural sunlight to Harlow Woods, and reported the cleansed forest and the Star of Lathander to Brother Lafayer and Brother Semheis at Milborne Chapel. Persuaded the priests to leave the Star with the party (Aruku attuned to it) to find its missing hilt, received the Dawnlord\'s altar blessing granting every hero a single-use Charm: Mark of the Rising Dawn, and bought discounted healing potions and holy water.',
+        nextSteps: 'Completed — Kept the Star of Lathander (attuned to Aruku), received 6x Charm: Mark of the Rising Dawn, and bought discounted chapel supplies.',
+        linkedHandouts: ['h-E', 'h-N', 'h-9', 'h-F', 'h-U'],
+        externalLinks: [
+          { label: 'The Gleaming Glade', url: 'https://drive.google.com/file/d/1Xnfukvu1HMux7-fKqh1JxfjwY_ltMbFG/view?usp=drivesdk' },
+          { label: 'Gleaming Glade Cleansed', url: 'https://drive.google.com/file/d/1KIOGpDZqeRFpIs-9M1ThOD5qysoDZYpR/view?usp=drivesdk' },
+          { label: 'Receiving the Lathander Charm', url: 'https://drive.google.com/file/d/1xU7ehrdIHjDqzp7sZrkoADjmjzA2Vmu5/view?usp=drivesdk' },
+          { label: 'Battle Video', url: 'https://drive.google.com/file/d/14aBHjMrlAhZL1NTg3r-_P00uolGbyHFr/view?usp=drivesdk' }
+        ]
+      }
+    ];
+
+    const MYSTERIES = [
+      {
+        id: 'm-spellcasters',
+        title: 'Organized Hunt for Spellcasters',
+        updated: false,
+        sessions: 'Sessions 1, 2, 6, 8',
+        details: 'Carlanis\'s bandits claimed they were hired to catch magic users (Session 1); Jelenneth vanished from a locked room (Session 2); Lathander pilgrims were abducted on Howler\'s Moor (Session 6); and Oleanne noted the Iron Phalanx ambushed the party\'s camp at Krynen\'s Farm to target Val and Gwaun, ignoring the farmhouse (Session 8). Tauster suspects his unnamed former Guild Master, though no direct proof links all attacks yet.',
+        linkedHandouts: ['h-M', 'h-5'],
+        externalLinks: []
+      },
+      {
+        id: 'm-visions',
+        title: "Recurring Visions of Dark Water, Three Eyes & Milborne's Three-Line Carvings",
+        updated: true,
+        sessions: 'Sessions 6–10, 13–14',
+        details: 'Experienced across Haranshire by Aruku, Count Parlfray, Val, Keep guards and war dogs, Yul (even without sleeping), Vorn, and Gwaun Sky (hearing a voice like his brother echoing an older dream that left his grey hair streak)—yet not by Shiraz or Queen Shenjurath at Eelhold. In Session 14, Milborne\'s non-magical three parallel vertical slashes merged directly into these dreams: watchman Rendennis\'s simple-minded son Dagmire beat his father at dawn and barricaded himself inside a marked warehouse, grinding three parallel lines into the stone floor while shouting to protect his "friend" in the water. Netted non-lethally by Aruku, Vorn, and Neb and calmed via Brother Lafayer\'s Calm Emotions, Dagmire recognized Val and Aruku\'s Minor Illusion of three glowing eyes (calling the voice his friend, who warned his father wanted to hurt it) and wept with no memory of carving the lines (Val\'s Investigation matched his hand tool to the earlier slashes). Dagmire is now kept bound under watch in Milborne, and Lafayer revealed an acolyte in Loudwater reported the exact same dream of voices and water—proving the phenomenon reaches far beyond Haranshire.',
+        linkedHandouts: ['h-1'],
+        externalLinks: [
+          { label: 'Dagmire in the Warehouse', url: 'https://drive.google.com/file/d/1QvJeSTOeb1MT4z63a6-arRvhvAOLc1J2/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'm-fishy',
+        title: 'The Foul "Fishy" Smell',
+        updated: false,
+        sessions: 'Sessions 1 & 8',
+        details: 'Noticed on both Carlanis\'s road bandits (Session 1) and the Iron Phalanx hobgoblin corpses at Krynen\'s Farm (Session 8).',
+        linkedHandouts: [],
+        externalLinks: []
+      },
+      {
+        id: 'm-animals',
+        title: 'Frozen, South-Facing Animals',
+        updated: false,
+        sessions: 'Session 9',
+        details: 'Three dogs and two horses at Nafton\'s stables in Milborne stood rigid and unblinking facing south, turning right back south like a compass needle if moved, while four mountain goats in the Blanryde Hills stared frozen into a 60-foot natural limestone crack ("Fissure of Immense Evil") — neither site showed any magic under Detect Magic.',
+        linkedHandouts: [],
+        externalLinks: [
+          { label: "Nafton's Animals Staring", url: 'https://drive.google.com/file/d/1S0hJCWlypxcjsVCYTQRbR6mqNdeSCX-M/view?usp=drive_link' },
+          { label: 'Terrified Mountain Goats', url: 'https://drive.google.com/file/d/1mkQaEW696IXNbnSoXxbT7WgfRX0EAgsE/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'm-ring',
+        title: 'The Cursed Water Ring',
+        updated: false,
+        sessions: 'Sessions 7–10',
+        details: 'Dysfunctional Ring of Elemental Command (Water) grants Aquan, Shape Water, and daily Water Breathing, and passed initial checks by Tauster and Vaelen as merely broken. During Shenjurath\'s ritual, however, a dormant dark force inside the ring acted "with its own mind" and hijacked the Water Elemental into a hateful frenzy; Val kept the ring to have Tauster examine it again.',
+        linkedHandouts: ['h-6', 'h-7'],
+        externalLinks: [
+          { label: 'D&D Beyond Item Entry', url: 'https://www.dndbeyond.com/magic-items/11490004-dysfunctional-ring-of-elemental-command-water' }
+        ]
+      },
+      {
+        id: 'm-goblins',
+        title: 'Missing Goblin Hunters',
+        updated: false,
+        sessions: 'Session 11',
+        details: 'Forest goblins Pipit (fungi), Grak (fat cave rats), Snik, Bix, and Varg vanished while searching for Worg pups two days before Session 11.',
+        linkedHandouts: [],
+        externalLinks: []
+      },
+      {
+        id: 'm-rot',
+        title: 'The Parlfray Bloodline Curse ("Rot")',
+        updated: false,
+        sessions: 'Session 13',
+        details: 'Before falling at the Gleaming Glade in Session 13, Father Zorgoth mocked Count Lothar Parlfray for fleeing in terror and abandoning his wounded vanguard to rise as undead, boasting that he planted a lingering "rot" in House Parlfray\'s bloodline. Next lead: question Count Sandior Parlfray about this family curse.',
+        linkedHandouts: ['h-N'],
+        externalLinks: []
+      },
+      {
+        id: 'm-cold-eye',
+        title: 'The Cold Eye in the Dark',
+        updated: false,
+        sessions: 'Session 13',
+        details: 'When holding the freed Star of Lathander at the Gleaming Glade, a sudden icy chill ran down the bearer\'s neck—as if a cold, distant eye miles away in the dark snapped open and noticed a bright candle being lit.',
+        linkedHandouts: [],
+        externalLinks: []
+      },
+      {
+        id: 'm-spire',
+        title: 'The Forbidden "Spire Keep", Missing Lady Arlis, Father Janos & the Solar Spire',
+        updated: true,
+        sessions: 'Sessions 10, 13–14',
+        details: 'Brother Lafayer confirmed that the 200-year-old Letter to Lothar (naming steward Kanthus, Brother Seamrian, Sir Leomar, and squire Lady Arlis, who was absent among the male wights at the glade) refers to House Parlfray\'s ancestral stronghold Spire Keep deep in Thornwood. After losing the Star 200 winters ago, House Parlfray and Lafayer\'s grandfather Father Janos guarded DawnFury\'s hilt—the Solar Spire—at Spire Keep\'s temple of Lathander for 130 years until a mysterious catastrophe killed or vanished everyone inside 70 winters ago. Only Count Sandior\'s grandfather Count Elman ("Elmer") Parlfray survived because he was away exploring; horrified by what scouts saw afterward, Count Elman enacted a strict shire law forbidding anyone from visiting or speaking of the keep. Only Count Sandior Parlfray (or church archives in Loudwater/Waterdeep) holds further answers.',
+        linkedHandouts: ['h-9'],
+        externalLinks: []
+      },
+      {
+        id: 'm-grd-alliance',
+        title: 'The Iron Phalanx & Bugbear Alliance in Great Rock Dale',
+        updated: false,
+        sessions: 'Great Rock Dale Interlude',
+        details: 'Previously thought to be locked in a tribal turf war, bugbears and Iron Phalanx hobgoblins fought side-by-side in the southern Great Rock Dale to wipe out an orc warband to the last warrior. Together they are forcing dozens of enslaved goblins to build a fortified stone-and-timber camp tucked against the western cliff wall, assembling lashed wooden cranes inside the palisade to lift heavy logs and stone blocks. What are they building behind the walls, and why are the Iron Phalanx and bugbears working together?',
+        linkedHandouts: ['h-T'],
+        externalLinks: [
+          { label: 'Camp Under Construction in GRD', url: 'https://drive.google.com/file/d/15_d97sNipR_jpW3re94RDBFwX9LhCcLf/view?usp=drive_link' }
+        ]
+      }
+    ];
+
+    const NPCS = [
+      {
+        id: 'npc-tauster',
+        name: 'Tauster the Wizard',
+        region: 'thurmaster',
+        location: 'Tower of Thurmaster',
+        role: 'Retired Mage & Quest Giver',
+        sessions: 'Sessions 2, 6, 7',
+        updated: false,
+        details: 'Cluttered, paranoid retired wizard with an herb garden who casts daily Detect Scrying to evade his unnamed former Guild Master. Hired the party to find his missing apprentice Jelenneth (10 GP advance, 50 GP on return), arranged Maxim\'s blood test in Waterdeep, identified the broken goblin water ring, and crafted the Polarizing Piton.',
+        notes: 'Tower safe word: whisper "guinea pig" at his arcane-locked door. Val still plans to have him re-examine the cursed water ring.',
+        media: [
+          { label: 'Portrait', url: 'https://drive.google.com/file/d/1g1FESgM5JPH1jzAGU1-8O8A7lGtqjNfB/view?usp=drive_link' },
+          { label: 'Video', url: 'https://drive.google.com/file/d/1TU5cQVmAmGTTE3S_4BELL5u_9du6eaMY/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-parlfray',
+        name: 'Count Sandior Parlfray & Lyntern',
+        region: 'wilds',
+        location: "Parlfray's Keep (Halfcut Hills)",
+        role: 'Count of Haranshire & His Heir',
+        sessions: 'Sessions 6–7',
+        updated: true,
+        details: 'Count Sandior rules Haranshire from Parlfray\'s Keep and suffers the same dark-water, three-eyes nightmares as the party. Lyntern is his reckless last surviving son out of five (accompanied the party to Howler\'s Moor with guard dog Rex). Hired the party to investigate the missing Lathander pilgrims.',
+        notes: 'Session 14 Lead: Ask Count Sandior about Spire Keep permission/history, Father Zorgoth\'s "rot" in the Parlfray bloodline, and report the cleansing of Harlow Woods.',
+        media: []
+      },
+      {
+        id: 'npc-lafayer',
+        name: 'Brother Lafayer & Brother Semheis',
+        region: 'milborne',
+        location: 'Milborne Chapel of Lathander',
+        role: 'Priests of Lathander',
+        sessions: 'Sessions 10, 14',
+        updated: true,
+        details: 'Brother Lafayer is a traveling priest whose grandfather, Father Janos, vanished 70 winters ago with the Solar Spire hilt of DawnFury; Brother Semheis tends Milborne\'s chapel. In Session 14, they blessed the party with 6 single-use Marks of the Rising Dawn, left the Star of Lathander with the party to find the Solar Spire, confirmed the forbidden history of Spire Keep and Count Elman\'s shire law, discounted healing potions and holy water, calmed Dagmire with Calm Emotions, revealed a Loudwater acolyte reported the same dark-water dream, and agreed to check Loudwater archives for Val on Sehanine Moonbow.',
+        notes: 'Left the Star of Lathander with the party (attuned to Aruku) to reunite both halves of DawnFury.',
+        media: [
+          { label: 'Brother Lafayer Portrait', url: 'https://drive.google.com/open?id=1CXbgoQvazn2r-LaFVeC-KQDeZ-g4QLVQ' }
+        ]
+      },
+      {
+        id: 'npc-shiraz',
+        name: 'Shiraz the Ranger',
+        region: 'wilds',
+        location: 'Eelhold Lake',
+        role: 'Senior Protector of Haranshire (Swanmay)',
+        sessions: 'Sessions 9–10',
+        updated: false,
+        details: 'Senior ranger blessed by fey spirits as a Swanmay able to take swan form. Has not experienced the dark-water dreams. Summoned the party to guard Queen Shenjurath\'s binding ritual at Eelhold Lake and asked them to visit Featherfall to learn why her 10-year allies, the Aarakocra, suddenly turned hostile.',
+        notes: 'Promised a replacement water-affinity ring in exchange for letting Queen Shenjurath use the goblin ring.',
+        media: [
+          { label: 'Portrait', url: 'https://drive.google.com/file/d/1YvYqUteRmY6mf2E-bNbG9mrLtQcwT1rB/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-kuiper',
+        name: 'Kuiper the Ranger',
+        region: 'wilds',
+        location: 'River Farm (between Thurmaster & Milborne)',
+        role: 'River Ranger & Protector of Haranshire',
+        sessions: 'Sessions 3–4',
+        updated: false,
+        details: 'Protects Haranshire alongside Shiraz and Garyld and tracks everything moving along the rivers. Guided the party along Hog Brook searching for Jelenneth, helped capture Maxim non-lethally with nets, and hosted the party at his farm.',
+        notes: 'Taught Yul "don\'t kill children."',
+        media: [
+          { label: 'Portrait', url: 'https://drive.google.com/file/d/1sCJd5sDBv1Y1ajHtpNoVAQ0hcz-pChRq/view?usp=drive_link' },
+          { label: 'Video', url: 'https://drive.google.com/file/d/1rpSFj9UgvgRP-qC9zzSpjrwWE11NWxE6/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-oleanne',
+        name: 'Oleanne the Druid',
+        region: 'wilds',
+        location: 'Thornwood / Hog Brook',
+        role: 'Thornwood Druid',
+        sessions: 'Sessions 3, 8',
+        updated: false,
+        details: 'Feral young druid running with a pack of dire wolves (including Belshar and Arlin), replacing the late druid Darlen. Gave the party 3 nets to capture Maxim, has forest animals watching for Jelenneth using her locket portrait, and arrived mid-battle at Krynen\'s Farm to turn the tide against the Iron Phalanx.',
+        notes: 'Warned the party not to follow the Iron Phalanx into deep Thornwood until they grow stronger.',
+        media: [
+          { label: 'Portrait', url: 'https://drive.google.com/file/d/16zruqPEyvef9_PF7xCMLQ-AM4sPAwSIx/view?usp=drive_link' },
+          { label: 'Video', url: 'https://drive.google.com/file/d/1JyERevBqG0zgo-nIh69LJ9CoHUjiL-I0/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-garyld',
+        name: 'Garyld',
+        region: 'milborne',
+        location: "Milborne (Carpenter's Shop)",
+        role: 'Carpenter, Constable & Protector of Haranshire',
+        sessions: 'Sessions 2, 4, 9',
+        updated: false,
+        details: 'Righteous village carpenter and constable. Identified the Iron Phalanx shields, sent a crow message to Shiraz, ran scouts toward Harlaton looking for Jelenneth, and passed along Shiraz\'s summons to Eelhold.',
+        notes: 'Listed the party in his ledger as "Second Choice after Max."',
+        media: []
+      },
+      {
+        id: 'npc-haldelar',
+        name: 'Haldelar',
+        region: 'milborne',
+        location: 'Milborne (The Mill House)',
+        role: 'Miller, Baker & De Facto Mayor',
+        sessions: 'Sessions 2, 4, 9',
+        updated: false,
+        details: 'Town elder, miller, and father of missing apprentice Jelenneth. Argued with Darius Carman to fund road protection and town militia (receiving 500 GP from Carman) and supplied the party with food and 120 bullets for Yul.',
+        notes: 'Strong supporter of the party in Milborne.',
+        media: []
+      },
+      {
+        id: 'npc-carman',
+        name: 'Darius Carman',
+        region: 'milborne',
+        location: 'Carman Mansion, Milborne',
+        role: 'Wealthy Landowner & Mine Owner',
+        sessions: 'Sessions 2, 4, 9',
+        updated: false,
+        details: 'Head of the Carman family, owning the active mines and most farmsteads around Milborne. Hired the party to stop the expanding New Mire and paid out 1,000 GP party gold plus 50 GP each (45 GP for Val after spilled wine) upon receiving Tauster\'s proof letter.',
+        notes: 'Loaned the party 5 draft horses (left back under Nafton\'s care in Milborne; future rentals cost 50 GP each).',
+        media: [
+          { label: 'Reward Payout (GIF)', url: 'https://drive.google.com/file/d/137cd-M6IprwiaB1AGtJanXVMkhy6lc7e/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-baron-mutton',
+        name: 'Dirkaster, Andren & Barthelew',
+        region: 'milborne',
+        location: 'The Baron of Mutton, Milborne',
+        role: 'Innkeeper & Twin Grandsons',
+        sessions: 'Sessions 2, 9, 14',
+        updated: true,
+        details: 'Dirkaster is the elderly owner of The Baron of Mutton; his twin grandsons Andren and Barthelew keep the bar. Andren is Jelenneth\'s fiance—she vanished from a locked room in their inn. Over fine wine, Dirkaster recalled that hermit Torsky Krynen lived south of The Terraces. In Session 14, Andren confirmed that official town searches for Jelenneth have been called off with no news, and he is pinning his hopes on The B-Team.',
+        notes: null,
+        media: [
+          { label: 'Portrait', url: 'https://drive.google.com/file/d/1NiIsifE8iyRAbKRoSiT__W68a66FyZE3/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-grizzler',
+        name: 'Old Grizzler',
+        region: 'milborne',
+        location: 'Milborne / Garlstone Mines',
+        role: 'Dwarf Prospector & Local Lorekeeper',
+        sessions: 'Sessions 2, 10',
+        updated: false,
+        details: 'White-haired dwarf who still works the abandoned Garlstone Mines and knows local gossip. Gave the party his annotated Garlstone Mines map and pinpointed late hermit Torsky Krynen\'s cabin east of the source of Cutter Brook.',
+        notes: null,
+        media: []
+      },
+      {
+        id: 'npc-silver-crown',
+        name: 'Thimpsen & Gergel',
+        region: 'milborne',
+        location: 'The Silver Crown, Milborne',
+        role: 'Tavern Landlord & Son',
+        sessions: 'Session 2',
+        updated: false,
+        details: 'Thimpsen is the burly landlord of The Silver Crown; his son Gergel helps him break up tavern fist fights. The Silver Crown\'s stone footing was one of the three sites marked with mysterious parallel cuts in Session 10.',
+        notes: null,
+        media: [
+          { label: 'Portrait', url: 'https://drive.google.com/file/d/1tr79dVL6ZRTERI-Y25LPiw-xwYYindYG/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-nafton',
+        name: 'Nafton',
+        region: 'milborne',
+        location: 'Milborne Stables & Kennel',
+        role: 'Stablemaster',
+        sessions: 'Sessions 9, 14',
+        updated: true,
+        details: 'Runs Milborne\'s stables and kennel, where three dogs and two horses stood rigid and unblinking staring south. Darius Carman\'s 5 loaned draft horses were left back in Milborne under Nafton\'s stables care before the forest trek (future rentals cost 50 GP each).',
+        notes: null,
+        media: []
+      },
+      {
+        id: 'npc-dagmire',
+        name: 'Rendennis & Dagmire',
+        region: 'milborne',
+        location: 'Milborne (Town Watch / Warehouse)',
+        role: 'Village Watchman & His Son',
+        sessions: 'Sessions 11, 14',
+        updated: true,
+        details: 'Rendennis is a Milborne watchman; his simple-minded son Dagmire was found to be behind Milborne\'s mysterious three parallel stone carvings. At dawn in Session 14, Dagmire beat his father and barricaded himself inside a marked warehouse, grinding three lines into the floor while shouting to protect his "friend" in the water. Subdued non-lethally and calmed by Brother Lafayer, Dagmire recognized an illusion of three glowing eyes (calling the voice his friend) and wept with no memory of the carvings.',
+        notes: 'Currently kept bound under watch in Milborne.',
+        media: [
+          { label: 'Dagmire in the Warehouse', url: 'https://drive.google.com/file/d/1QvJeSTOeb1MT4z63a6-arRvhvAOLc1J2/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'npc-marlen',
+        name: 'Squire Marlen',
+        region: 'thurmaster',
+        location: "Squire's House, Thurmaster",
+        role: 'Squire, Banker & Tax Collector',
+        sessions: 'Sessions 2, 7',
+        updated: false,
+        details: 'Elderly squire with minimal charm who handles Thurmaster\'s books, banking, and levies. Cashed Gordrenn\'s letter of credit (25 GP each) and was urged by the party to raise the local militia after the Howler\'s Moor massacre.',
+        notes: 'Also a point of contact for redeeming the 15 GP caravan escort manifest.',
+        media: [
+          { label: 'Portrait', url: 'https://drive.google.com/file/d/1QBoIh5F2NH94MbUaeyifkmIcZwDGLKCS/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-greywind',
+        name: 'Vaelish Greywind, Bramald & Rorik',
+        region: 'thurmaster',
+        location: 'Thurmaster / Milborne Road',
+        role: 'Merchant, Junior Trader & Caravan Guard',
+        sessions: 'Sessions 7–9',
+        updated: false,
+        details: 'Agricultural merchant Vaelish Greywind hired the party (15 GP each) to escort tools to Milborne alongside junior trader Bramald and guards Rorik, Kaelen, and Tamm. Kaelen and Tamm fell during the Iron Phalanx ambush at Krynen\'s Farm; Rorik updated Garyld in Milborne.',
+        notes: 'Redeem the signed shipping manifest in Thurmaster for 15 GP each.',
+        media: []
+      },
+      {
+        id: 'npc-krynen',
+        name: 'Davis, Olga & Maxim Krynen',
+        region: 'wilds',
+        location: "Krynen's Farm",
+        role: 'Farm Family',
+        sessions: 'Sessions 3–4, 6, 8',
+        updated: false,
+        details: 'Parents of 14-year-old Maxim, whose stress-triggered werebear transformations stem from an ancestral primal magic infusion linked to late great-uncle Torsky Krynen. The party captured Maxim safely, funded his Waterdeep blood test, and defended the farm from hobgoblins.',
+        notes: null,
+        media: []
+      },
+      {
+        id: 'npc-shenjurath',
+        name: 'Pixie Queen Shenjurath',
+        region: 'wilds',
+        location: 'Eelhold Lake',
+        role: 'Fey Queen',
+        sessions: 'Sessions 9–10',
+        updated: false,
+        details: 'Fey ruler who summoned and bound Eelhold Lake\'s Water Elemental 17 years ago after the dam broke. Borrowed the broken goblin ring to anchor the rebinding ritual, only for a dark force inside the ring to hijack the elemental. Rewarded Vorn with a one-time Fey Enlarge Mark and a Pixie Puff Charm.',
+        notes: 'Has not experienced the dark-water dreams.',
+        media: [
+          { label: 'Ritual Scene', url: 'https://drive.google.com/file/d/1MJRlyzuxd-ZKlUa3Cp9aTtxKLnkNCRrJ/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-burukkleyet',
+        name: 'Shaman Burukkleyet & Chief Grundlegek',
+        region: 'other',
+        location: 'Patchwork Hills Cave (Moon Ring Tribe)',
+        role: 'Moon Ring Goblin Leaders',
+        sessions: 'Sessions 5–7',
+        updated: false,
+        details: 'Leaders of the peaceful, blue-painted Moon Ring goblins who fled bugbear slavery in Great Rock Dale. Burukkleyet wore the broken water ring for tribal respect, recognized the Iron Phalanx shield\'s war-god emblem, and traded the ring for Tauster\'s Polarizing Piton.',
+        notes: null,
+        media: [
+          { label: 'Goblins of the Ring', url: 'https://drive.google.com/file/d/1YMZ28BjXPohJxt2I2rcY55Oa-XeJhBwf/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'npc-gordrenn',
+        name: 'Gordrenn',
+        region: 'other',
+        location: 'Daggerford (Morning Glow Tower)',
+        role: 'Harper Merchant',
+        sessions: 'Session 1',
+        updated: false,
+        details: 'Harper representative who hired the party in Daggerford to deliver a sealed 20-lb chest and letter of credit to Tauster in Thurmaster.',
+        notes: null,
+        media: []
+      },
+      {
+        id: 'npc-jelenneth',
+        name: 'Jelenneth (Missing)',
+        region: 'milborne',
+        location: 'Last seen: The Baron of Mutton, Milborne',
+        role: "Tauster's Apprentice",
+        sessions: 'Missing since Session 2',
+        updated: false,
+        details: 'Daughter of Haldelar, fiancee of Andren, and arcane apprentice to Tauster. Vanished from a locked room at The Baron of Mutton two weeks before the party arrived.',
+        notes: 'Oleanne\'s forest animals are watching for her using her locket portrait.',
+        media: [
+          { label: 'Locket Portrait', url: 'https://drive.google.com/file/d/1JTCudRymhQDROw-gWvgh5zmg6X0voUH1/view?usp=drive_link' }
+        ]
+      }
+    ];
+
+    const PARTY_CHRONICLES = [
+      {
+        id: 'pc-vorn',
+        name: 'Vorn the Marrow-Seeker',
+        subtitle: 'Goliath · Warrior of the Elements Monk',
+        updated: true,
+        snapshot: 'Towering Goliath martial artist and camp chef who channels elemental strikes, catches incoming missiles mid-air, and harvests exotic monster cuts for party feasts. Marked by Pixie Queen Shenjurath\'s Fey Enlarge Mark and newly blessed with the Mark of the Rising Dawn.',
+        decisions: [
+          'Session 4: Helped track and subdue Maxim non-lethally, then camped with Kuiper.',
+          'Session 6–7: Butchered Ankheg mandible meat for camp bisque and cooked giant vulture liver for the party.',
+          'Session 9–10: Guarded Queen Shenjurath\'s raft ritual at Eelhold Lake and accepted her Fey Enlarge Mark and Pixie Puff Charm.',
+          'Session 13: Claimed Father Zorgoth\'s non-magical skull staff after the cleansing of the Gleaming Glade.',
+          'Session 14: Helped subdue Dagmire non-lethally in the Milborne warehouse without injuring the panicked youth; led the front-line rush down the slick chute beneath Torsky\'s cabin.'
+        ],
+        combat: [
+          'Session 10: Attacked the Huge Giant White Moray Eel from inside its jaws without disadvantage while submerged.',
+          'Session 11–12: Used Deflect Attacks to catch and hurl goblin arrows right back into Harlow Woods archers.',
+          'Session 13: Battered undead guards and Father Zorgoth across the cursed mud of the Gleaming Glade.',
+          'Session 14: Used Deflect Attacks and heavy elemental melee combos to overwhelm the Feral Wererats in Torsky\'s cavern.'
+        ],
+        titles: 'Camp Chef of The B-Team · Bane of the Moray Eel · Wielder of Zorgoth\'s Skull Staff · Holder of 1 Potion of Healing and 1 Mark of the Rising Dawn.'
+      },
+      {
+        id: 'pc-gwaun',
+        name: 'Gwaun Sky',
+        subtitle: 'Wood Elf · Circle of Spores Druid',
+        updated: true,
+        snapshot: 'Quiet, observant Wood Elf druid attuned to nature\'s decay and fungal cycles, marked by a pale grey streak in his hair from an earlier ominous dream. Scouts tirelessly with animal familiars (hawk and spider) and wears Studded Leather with a finesse Dagger.',
+        decisions: [
+          'Session 8: Targeted alongside Val during the Iron Phalanx night ambush at Krynen\'s Farm.',
+          'Post-Session 13 Interlude: Sent his hawk alongside Bygul over the 200-foot southern cliff rim of Great Rock Dale, uncovering the Iron Phalanx and bugbear alliance and fortified camp.',
+          'Session 13–14: Experienced the recurring dark-water dream hearing a voice like his brother—echoing the older dream that left his grey hair streak.',
+          'Session 14: Kept an active spider familiar while descending into the emerald-moss cavern beneath Torsky\'s cabin.'
+        ],
+        combat: [
+          'Session 12–13: Controlled enemy movement with Entangle and weathered necrotic assaults at the Gleaming Glade.',
+          'Session 14: Cut into the Feral Wererats\' large health pools with Poison Spray and spore-infused strikes in the narrow cavern.'
+        ],
+        titles: 'Sky-Scout of Great Rock Dale · Keeper of the Grey Streak · Holder of 1 Potion of Healing and 1 Mark of the Rising Dawn.'
+      },
+      {
+        id: 'pc-val',
+        name: 'Val (Valeriana Lunitar)',
+        subtitle: 'High Elf · Lunar Sorcerer',
+        updated: true,
+        snapshot: 'Refined High Elf arcane caster guided by Sehanine Moonbow, carrying the cursed Dysfunctional Ring of Elemental Command (Water) for further study by Tauster. Combines sharp investigative instincts with lunar and elemental spellcraft.',
+        decisions: [
+          'Session 7–9: Negotiated with Darius Carman (incurring a 5 GP spilled-wine fine) and convinced Nafton to let the party keep Carman\'s loaned horses.',
+          'Session 9–10: Kept the cursed water ring after it hijacked Queen Shenjurath\'s ritual so Tauster can re-examine it.',
+          'Session 14: Investigated the Milborne warehouse slashes and matched Dagmire\'s hand tool to the earlier carvings; conjured a Minor Illusion of three glowing eyes with Aruku to confirm Dagmire\'s connection to the dark-water voice; asked Brother Lafayer to check Loudwater archives for records on Sehanine Moonbow.'
+        ],
+        combat: [
+          'Session 10: Partially froze and stiffened the berserk Water Elemental with Chromatic Orb (Cold) and stalled the Giant White Moray Eel with Sleep.',
+          'Session 13: Unleashed Scorching Ray and arcane fire against the Gleaming Glade undead.',
+          'Session 14: Cast Sleep to incapacitate a Feral Wererat mid-fight, breaking the pack\'s flanking advantage in Torsky\'s cavern.'
+        ],
+        titles: 'Seeker of Sehanine Moonbow · Keeper of the Cursed Water Ring · Holder of 1 Potion of Healing and 1 Mark of the Rising Dawn.'
+      },
+      {
+        id: 'pc-neb',
+        name: 'Neb',
+        subtitle: 'Human · Bulwark Warrior Fighter',
+        updated: true,
+        snapshot: 'Steadfast frontline Human fighter and shield-wall anchor who absorbs punishment so the party\'s scouts and casters can operate. Newly armed with a 20 GP Greataxe (Cleave mastery) and entrusted with the party\'s Holy Water stock.',
+        decisions: [
+          'Session 12–13: Carried Brother Lafayer\'s Holy Water vials into Harlow Woods and used them to help crack Father Zorgoth\'s bone altar.',
+          'Session 14: Helped subdue Dagmire non-lethally in the Milborne warehouse; purchased a Greataxe (20 GP) and stocked up on 2 more vials of Holy Water at Milborne Chapel (now carrying 3 vials total).'
+        ],
+        combat: [
+          'Session 6–7: Held the line against burrowing Ankhegs on Howler\'s Moor with Action Surge.',
+          'Session 13: Endured Ray of Enfeeblement and Life Drain at the Gleaming Glade while anchoring the melee line against Zorgoth\'s Wights.',
+          'Session 14: Cleaved through the Feral Wererats in Torsky\'s cavern and shrugged off a lycanthropy-inflicting wererat bite with a clutch Constitution save.'
+        ],
+        titles: 'Bulwark of The B-Team · Bearer of the Holy Water · Holder of 3 Vials of Holy Water and 1 Mark of the Rising Dawn.'
+      },
+      {
+        id: 'pc-aruku',
+        name: 'Aruku "Felix" Kage',
+        subtitle: 'Tabaxi · Arcane Trickster Rogue (& Familiar Bygul)',
+        updated: true,
+        snapshot: 'Agile Tabaxi scout, infiltrator, and Arcane Trickster accompanied by his loyal familiar Bygul. Attuned to the recovered Star of Lathander (+1 radiant damage on weapon hits, +1d4 extra radiant vs. Undead) and pledged to reunite it with the lost Solar Spire.',
+        decisions: [
+          'Post-Session 13 Interlude: Flew Bygul over Great Rock Dale\'s southern rim to map the bugbear-hobgoblin alliance and enslaved goblin construction camp.',
+          'Session 14: Persuaded Brother Lafayer to leave the Star of Lathander in the party\'s care and pledged to find the Solar Spire at Spire Keep; helped net Dagmire non-lethally and used Minor Illusion with Val to reveal the three-eyes vision.'
+        ],
+        combat: [
+          'Session 13: Wrenched the Star of Lathander free from the cracked bone altar, flooding the Gleaming Glade with 200 years of stored sunlight, despite suffering Life Drain and losing Bygul to the altar\'s necrotic lightning.',
+          'Session 14: Re-summoned Bygul and delivered precision Steady Aim bow shots infused with the Star of Lathander\'s radiant edge against the Feral Wererats.'
+        ],
+        titles: 'Bearer of the Star of Lathander · Oathbound to Reforge DawnFury · Holder of 1 Potion of Healing and 1 Mark of the Rising Dawn.'
+      },
+      {
+        id: 'pc-yul',
+        name: 'Yul the Gunslinger',
+        subtitle: 'Warforged · White Hat Gunslinger',
+        updated: true,
+        snapshot: 'Constructed Warforged sharpshooter and diligent party treasurer wielding a silvered pistol. Even without sleeping, Yul experiences the dark-water three-eyes visions. Commissioned an experimental extended pistol barrel at Carman\'s Smithy in Milborne.',
+        decisions: [
+          'Session 3–4: Learned the vital rule "don\'t kill children" from Kuiper during the rescue of Maxim.',
+          'Session 7: Discovered the Zhentarim Coin in the muddy gravel at the Howler\'s Moor massacre site.',
+          'Session 14: Logged the 140 GP chapel supply purchase as party treasurer and visited Carman\'s Smithy to have his silvered pistol measured for a custom extended barrel attachment.'
+        ],
+        combat: [
+          'Session 1: Gunned down Carlanis\'s roadside bandits to break their morale.',
+          'Session 13: Endured Father Zorgoth\'s Life Drain while pouring pistol fire into the Gleaming Glade undead.',
+          'Session 14: Fired silvered bullets straight through the Feral Wererats\' massive health pools in Torsky\'s cavern while navigating narrow cave firing lanes.'
+        ],
+        titles: 'Treasurer of The B-Team · Silver-Shot Sharpshooter · Holder of 1 Mark of the Rising Dawn.'
+      }
+    ];
+
+    const REMINDERS = [
+      {
+        label: "Current Party Status & Gear (12:00 PM Noon, Cavern Beneath Torsky's Cabin)",
+        updated: true,
+        text: 'Rested overnight at The Baron of Mutton in Milborne, hiked 5 hours past Harlaton, and just defeated 3 Feral Wererats in the emerald-moss cavern beneath Torsky\'s cabin at 12:00 PM noon (cavern, corpses, and spectral bear not yet searched or spoken to). Aruku is attuned to the Star of Lathander (+1 radiant damage on weapon hits, +1d4 extra radiant vs. Undead) with Bygul active; all 6 PCs hold 1 single-use Charm: Mark of the Rising Dawn; Neb bought a Greataxe (20 GP, Cleave mastery); Gwaun has a spider familiar active (and equipped Studded Leather + finesse Dagger); and the party carries the 150 GP silver scroll case and two cured-skin scrolls (Blindness/Deafness and Comprehend Languages) (Session 14).'
+      },
+      {
+        label: "Yul's Custom Extended Pistol Barrel (In Progress at Milborne Smithy)",
+        updated: true,
+        text: 'Carman\'s Smithy in Milborne measured Yul\'s silvered pistol to craft an experimental extended barrel attachment—check back on a future visit to Milborne to test and pay for it (Session 14).'
+      },
+      {
+        label: 'Potions & Holy Water Stock',
+        updated: true,
+        text: 'Bought out Milborne Chapel\'s remaining stock for 140 GP (logged by party treasurer Yul); the party now holds 4 Potions of Healing (carried by Val, Aruku, Gwaun, and Vorn) and 3 vials of Holy Water (Neb\'s remaining vial plus 2 newly purchased) (Session 14).'
+      },
+      {
+        label: 'Horses Status',
+        updated: true,
+        text: 'Darius Carman\'s 5 loaned draft horses were left back in Milborne under Nafton\'s stables care before the forest trek; renting draft horses in the future costs 50 GP each (Session 14).'
+      },
+      {
+        label: 'Unclaimed Escort Pay',
+        updated: false,
+        text: 'Redeem the signed shipping manifest in Thurmaster for 15 GP each from Vaelish Greywind / Squire Marlen (Session 9).'
+      },
+      {
+        label: "Tauster's Safe Word",
+        updated: false,
+        text: 'Whisper "guinea pig" at Tauster\'s arcane-locked tower in Thurmaster (Session 7).'
+      },
+      {
+        label: 'Party Name',
+        updated: false,
+        text: 'Listed in Garyld\'s ledger as "Second Choice after Max", and known to the forest goblins as "The B-Team" (Sessions 4 & 12).'
+      }
+    ];
+
+    const TIMELINE = [
+      {
+        era: '210 Winters Ago',
+        event: 'Theft of the Rosestone',
+        details: 'Orc raiders from the Great Rock Dale stole the Rosestone, a sacred stone gifted by Chauntea that healed sickness and protected Haranshire\'s crops.',
+        source: 'Session 10 (Milborne Chapel)',
+        updated: false
+      },
+      {
+        era: '200 Winters Ago',
+        event: 'Battle of Gleaming Glade & Curse of Harlow Woods',
+        details: 'Before the battle, Father Zorgoth\'s Myrkul cult sacrificed captives in Harlow Woods to gather dark power to storm the orc camp in Great Rock Dale and steal the Rosestone—a plan likely cut short before completion. Reinforcements led by squire Lady Arlis and Kanthus marched from Spire Keep (leaving six guards, Brother Seamrian, and Sir Leomar behind after orc raids) to aid Count Lothar Parlfray. Though Zorgoth fell, Lothar fled in terror, abandoning his fallen vanguard to rise as undead and leaving the Star of Lathander trapped beneath Zorgoth\'s bone altar.',
+        source: 'Sessions 6, 10 & 13 (Count Parlfray, Chapel, Zorgoth\'s Journal & Letter to Lothar)',
+        updated: false
+      },
+      {
+        era: '70 Winters Ago',
+        event: 'Fall of Spire Keep & Disappearance of Father Janos',
+        details: 'A mysterious tragedy struck House Parlfray\'s ancestral stronghold, Spire Keep, deep in Thornwood—killing or vanishing everyone inside, including Father Janos (Brother Lafayer\'s grandfather and high priest of Lathander) and the Solar Spire hilt of DawnFury. Only Count Sandior\'s grandfather Count Elman ("Elmer") Parlfray survived because he was away exploring; horrified by what scouts saw afterward, he enacted a strict shire law forbidding speaking of or visiting Spire Keep.',
+        source: 'Sessions 10 & 14 (Brother Lafayer)',
+        updated: true
+      },
+      {
+        era: '60 Winters Ago',
+        event: "Great Winter Freeze & Torsky's Exile",
+        details: 'Shunned by superstitious locals and howling hounds for his strange skin and cold tolerance during a harsh freeze, Torsky Krynen left town to live as a hermit south of The Terraces and east of Cutter Brook.',
+        source: 'Sessions 9–10 (Dirkaster & Old Grizzler)',
+        updated: false
+      },
+      {
+        era: '50 Years Ago',
+        event: 'Construction of the Eelhold Dam',
+        details: 'The Carman family built a massive timber-and-stone dam at Eelhold Lake to control spring flooding along the Oldscutt River.',
+        source: 'Session 9 (Shiraz)',
+        updated: false
+      },
+      {
+        era: '17 Years Ago',
+        event: 'Binding of the Eelhold Water Elemental',
+        details: 'After the Eelhold dam broke, Pixie Queen Shenjurath and her sisters summoned and bound a Water Elemental to help regulate the lake\'s waters.',
+        source: 'Session 9 (Queen Shenjurath)',
+        updated: false
+      },
+      {
+        era: '14 to 30 Years Ago',
+        event: "Death of Torsky & Maxim's First Shift",
+        details: 'Hermit Torsky Krynen died alone in the Patchwork Hills; Maxim Krynen was born 14 years ago and had his first half-bear episode on the farm at age 4.',
+        source: 'Sessions 8–9 (Davis & Olga Krynen)',
+        updated: false
+      },
+      {
+        era: '15 Years Ago',
+        event: 'Tauster Hides in Thurmaster',
+        details: 'Tauster fled into retirement in Thurmaster to evade his former Guild Master, casting daily Detect Scrying protocols.',
+        source: 'Sessions 2 & 7 (Tauster)',
+        updated: false
+      },
+      {
+        era: '10 Years Ago',
+        event: 'Founding of Featherfall',
+        details: 'During a severe storm, Shiraz guided 8 Aarakocra refugees led by Corvus to settle atop the sheer 300-foot cliffs of Featherfall.',
+        source: 'Session 10 (Shiraz)',
+        updated: false
+      },
+      {
+        era: '2 Years Ago',
+        event: 'Moon Ring Arrival & Birth of the New Mire',
+        details: 'Fleeing bugbear slavery in the Great Rock Dale, the Moon Ring goblins settled in a Patchwork Hills cave, where Shaman Burukkleyet\'s broken ring slowly flooded western farmlands.',
+        source: 'Sessions 4–6 & 12 (Moon Ring Goblins)',
+        updated: false
+      },
+      {
+        era: '2 Weeks Before Present',
+        event: 'Vanishing of Jelenneth & Featherfall Rift',
+        details: 'Apprentice Jelenneth disappeared from a locked room in Milborne, and the Aarakocra of Featherfall abruptly turned hostile toward Shiraz.',
+        source: 'Sessions 2 & 10',
+        updated: false
+      }
+    ];
+
+    const FACTIONS = [
+      {
+        name: 'Protectors of Haranshire',
+        summary: 'Senior ranger Shiraz (blessed by fey spirits as a Swanmay able to take swan form), river ranger Kuiper, and Milborne constable Garyld, loosely aided by feral Thornwood druid Oleanne and Tauster.',
+        linkedHandout: null
+      },
+      {
+        name: 'The Iron Phalanx',
+        summary: 'Heavily armored southern hobgoblin mercenaries carrying black iron sword-and-axe shields (linked by Burukkleyet to an aggressive war god); led locally by fled war-chanter Khargus Vox and slain bladebearer Zarkon Iron-Grip out of deep Thornwood. During the Great Rock Dale Interlude, Iron Phalanx archers were spotted fighting alongside bugbears to wipe out an orc warband and build a fortified western cliffside camp with enslaved goblin labor.',
+        linkedHandout: 'h-5'
+      },
+      {
+        name: 'Goblin Tribes',
+        summary: 'Two separate runaway groups avoiding Great Rock Dale slavers — the peaceful, blue-painted Moon Ring tribe in the Patchwork Hills (Burukkleyet & Chief Grundlegek, worshiping Maglubiyet) and the Harlow Woods Worg-Riders to the northeast (now warned to respect The B-Team).',
+        linkedHandout: null
+      },
+      {
+        name: 'Bloodskull Orcs & Head-Takers Bugbears',
+        summary: 'Vicious tribes formerly locked in a bloody turf war over the southern Great Rock Dale under carved one-eyed sigils of Gruumsh, known for enslaving goblins. Familiar scouting during the Great Rock Dale Interlude revealed bugbears allied with Iron Phalanx hobgoblin archers wiping out a heavy orc band to the last warrior and building a fortified western cliffside camp.',
+        linkedHandout: 'h-T'
+      },
+      {
+        name: 'Harpers & Zhentarim',
+        summary: 'Gordrenn represents the Harpers out of Daggerford; a dragon coin of the rival Zhentarim (Black Network) turned up at the Howler\'s Moor massacre.',
+        linkedHandout: 'h-C'
+      },
+      {
+        name: 'Known Deities',
+        summary: 'Lathander (Morning Lord of dawn and healing), Amaunator (sun god in Daggerford), Chauntea (agriculture goddess of the Rosestone), Myrkul (god of death behind Father Zorgoth\'s skull-on-spike shrines), Gruumsh (one-eyed orc god), Maglubiyet (goblinoid god), and Sehanine Moonbow (elven moon and dreams goddess guiding Val — Val asked Brother Lafayer in Session 14 to check Loudwater\'s church archives for records on Sehanine Moonbow).',
+        linkedHandout: null
+      }
+    ];
+
+    const BESTIARY = [
+      {
+        id: 'b-ratswarm',
+        status: 'encountered',
+        updated: true,
+        name: 'Panicked Red-Eyed Rat Swarm',
+        type: 'Beasts (Swarm)',
+        seen: "Session 14 (Torsky Krynen's Ruined Cabin)",
+        behavior: 'Hundreds of oversized, scarred hill rats with red eyes and foaming mouths preceded by a sour animal draft and frantic claw-scratching behind chewed wooden boards; driven out into broad daylight by unnatural terror deeper underground rather than hunting prey.',
+        capabilities: 'Rushed blindly past boots to escape into the hills.',
+        weaknesses: 'Easily scattered, shot, and caught in readied nets without landing a bite.',
+        harvested: null,
+        visuals: [
+          { label: 'Rat Swarm Charge', url: 'https://drive.google.com/file/d/1JMOu65eqtF12Q8_4GjVhr9Sbeyhwxavi/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'b-wererats',
+        status: 'encountered',
+        updated: true,
+        name: 'Feral Wererats',
+        type: 'Shapechangers (Lycanthropes)',
+        seen: "Session 14 (Emerald-Moss Cavern Beneath Torsky's Cabin)",
+        behavior: 'Six-foot-tall, unarmored human-sized rat-hybrids with patchy fur, yellow fangs, long hairless tails, and long claws; caught cutting themselves to spill blood onto a grease-and-bone-defiled limestone slab to torment a ghostly green-fire bear spirit, fighting in a rabid frenzy to the death.',
+        capabilities: 'High hit points with modest Armor Class; fight in packs using Pack Tactics / flanking advantage and multiattack sequences combining Shortsword or Claw strikes (plus extra Sneak Attack-style damage when flanking) with a lycanthropy-inflicting Bite requiring a Constitution saving throw on hit (Neb resisted infection).',
+        weaknesses: 'Silvered bullets (Yul\'s pistol), heavy melee combos, Steady Aim bow shots, necrotic line spells, and Poison Spray cut through their large health pools; vulnerable to Sleep (Wisdom save incapacitated one for a round, breaking their pack advantage) and Monk Deflect Attacks; watch firing lanes in narrow caves so allies do not grant enemies +2 AC Half Cover.',
+        harvested: null,
+        visuals: [
+          { label: 'Feral Wererat Thug', url: 'https://drive.google.com/file/d/1nKjozbtxk9cq2GG6Qhig0GXPBLQPrQk4/view?usp=drivesdk' },
+          { label: "Feral Wererats at Torsky's Hut", url: 'https://drive.google.com/file/d/1j_BtxWpCs3u0U7s3UfgyoBb6ytUBu3Vl/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'b-zorgoth',
+        status: 'encountered',
+        updated: false,
+        name: 'Father Zorgoth, Undead Priest of Myrkul',
+        type: 'Undead Spellcaster',
+        seen: 'Session 13 (The Gleaming Glade)',
+        behavior: 'Horned tiefling death-priest bound to a moss-covered skull-and-bone altar trapping the Star of Lathander; mocked House Parlfray\'s cowardice and boasted of planting a lingering "rot" in their bloodline while commanding fallen Lathanderite soldiers. Before being cracked, the skull altar zapped aerial scouts (Bygul) with green necrotic lightning, cast Ray of Enfeeblement on Neb, and raised two fresh zombies from the mud mid-battle.',
+        capabilities: 'Fired necrotic Withering Rays imposing disadvantage on Strength and Constitution saving throws on hit; unleashed ranged Life Drain (Constitution save) reducing Aruku, Neb, and Yul\'s maximum HP until a Long Rest while granting Temporary HP to Zorgoth and a nearby wounded undead; fought in melee with two skull-staff strikes; and used a reaction (Martyr\'s Sacrifice) to swap places with nearby undead servants so they took hits meant for him.',
+        weaknesses: 'Cracking the bone altar with radiant spells (Sacred Flame) and holy water broke his protective tether and allowed the Star of Lathander to be wrenched free, scorching him with 200 years of stored sunlight and inflicting Sunlight Sensitivity disadvantage. Destroying Zorgoth collapsed the skull altar to dust and instantly killed all remaining active zombies, while the two Wights stayed standing until slain separately.',
+        harvested: null,
+        visuals: [
+          { label: 'Father Zorgoth', url: 'https://drive.google.com/file/d/1kaVFVorjBoqEXJ7XNLGoXf89Ijlp1sr2/view?usp=drivesdk' },
+          { label: 'Fight at the Gleaming Glade', url: 'https://drive.google.com/file/d/11DLFVW8EjKkHMCMyKRdSOZRPqsgqsbEu/view?usp=drivesdk' },
+          { label: 'Battle Video', url: 'https://drive.google.com/file/d/14aBHjMrlAhZL1NTg3r-_P00uolGbyHFr/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'b-wight',
+        status: 'encountered',
+        updated: false,
+        name: 'Knight of Lathander Wight',
+        type: 'Undead',
+        seen: 'Session 13 (The Gleaming Glade)',
+        behavior: 'Count Lothar Parlfray\'s abandoned knights, raised in rusted plate and tattered Lathander sun-tabards to guard Father Zorgoth\'s altar.',
+        capabilities: 'Fought with rusted greatswords burning with green-and-purple necrotic flame (slashing plus necrotic damage) and necrotic Life Drain attacks that reduced targets\' maximum HP until a Long Rest; remained standing even after Zorgoth and the bone altar collapsed.',
+        weaknesses: 'Vulnerable to Entangle (restrained on a failed Strength save, costing an action to break free) and suffered Sunlight Sensitivity (disadvantage on attack rolls and Perception checks) once the Star of Lathander flooded the glade with true sunlight.',
+        harvested: null,
+        visuals: [
+          { label: 'Knight of Lathander Wight', url: 'https://drive.google.com/file/d/1zQyo0fv7mOcQ2hzOCra0lWYD4TOWsd7t/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'b-zombies',
+        status: 'encountered',
+        updated: false,
+        name: 'Zombies & Guard of Lathander Zombies',
+        type: 'Undead',
+        seen: 'Session 13 (The Gleaming Glade)',
+        behavior: 'Shambling corpses—including fallen Parlfray men-at-arms clawing up from the cursed mud—used to crowd frontliners and absorb blows for undead commanders.',
+        capabilities: 'Both regular zombies and Guard of Lathander Zombies possess Undead Fortitude, allowing them to survive a killing attack (clinging to 1 HP instead of falling) whenever they succeed on a Constitution saving throw—including against fire damage (Scorching Ray).',
+        weaknesses: 'Radiant damage (such as Sacred Flame or true sunlight) and critical hits bypass Undead Fortitude, and destroying Father Zorgoth\'s bone altar caused all active altar-bound zombies to collapse immediately.',
+        harvested: null,
+        visuals: [
+          { label: 'Guard of Lathander Zombie', url: 'https://drive.google.com/file/d/1l0AQXW5p_9snkCiNnlq2kcK-mFeko4Hs/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'b-blights',
+        status: 'encountered',
+        updated: false,
+        name: 'Forest Blights (Twig, Needle, Vine & Branch)',
+        type: 'Plants',
+        seen: 'Session 12 (Harlow Woods Altar)',
+        behavior: 'Dead briars, vines, and rotting trees animated by the 200-year-old forest curse; completely motionless until triggered (awakened when holy water struck the altar) and fight mindlessly to the death.',
+        capabilities: 'Vine Blights cast 20-foot Entangle zones and lash with Constricting Vines. Branch Blights are Large tree-brutes with 10-foot reach and a recharging 10-foot Splinter Burst. Needle Blights fire ranged needle volleys with advantage against restrained targets. Twig Blights swarm in to flank.',
+        weaknesses: 'Target Vine Blights first to break concentration on Entangle rather than spending full actions on Strength checks, and spread out against Splinter Burst. Showed no special elemental weakness to fire, acid, cold, lightning, or radiant attacks.',
+        harvested: 'Yielded only dry, inedible dead wood.',
+        visuals: [
+          { label: 'Branch Blight', url: 'https://drive.google.com/file/d/1QrW2j9NSoaxI3UKcuVA4itzBTl5HCyw1/view?usp=drivesdk' },
+          { label: 'Blights Near the Glade', url: 'https://drive.google.com/file/d/1_XUQh6Ja9p_wo08zkqGcH6gSykrBiek4/view?usp=drivesdk' }
+        ]
+      },
+      {
+        id: 'b-goblin-raiders',
+        status: 'encountered',
+        updated: false,
+        name: 'Harlow Woods Goblin Raiders',
+        type: 'Goblinoids',
+        seen: 'Sessions 11–12 (Harlow Woods)',
+        behavior: 'Independent forest goblins riding Worgs; attacked in darkness believing the party killed five missing hunters, then surrendered once their Boss and alphas fell.',
+        capabilities: 'Worg Riders strike with mounted advantage and knock foes prone (Strength save) for follow-up Worg bites, while Archers and javelineers fire from darkness and trees.',
+        weaknesses: 'Killing a Worg mount drops its rider prone for easy melee crits; Vorn\'s Deflect Attacks caught and hurled arrows back into archers.',
+        harvested: null,
+        visuals: [
+          { label: 'Goblin Archer', url: 'https://drive.google.com/file/d/1XNa2RT1HUfpWXLkBOyfCWL8HrPMopl2c/view?usp=drive_link' },
+          { label: 'Goblin Boss', url: 'https://drive.google.com/file/d/15sRpQo--j0MgYEzpMrIJi7IEUaHgJ2Dc/view?usp=drive_link' },
+          { label: 'Goblin Worg Raider', url: 'https://drive.google.com/file/d/1GTbt3ItcYBnBLbg7y8oqKG5vSQEHWbIG/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'b-water-elem',
+        status: 'encountered',
+        updated: false,
+        name: 'Hijacked Water Elemental',
+        type: 'Huge Elemental',
+        seen: 'Sessions 9–10 (Eelhold Lake)',
+        behavior: 'Fifteen-foot lake guardian driven into a berserk rage when the cursed water ring hijacked Queen Shenjurath\'s binding ritual.',
+        capabilities: 'Recharging slamming wave (Strength save across multiple targets for heavy bludgeoning damage) and engulfing grapple that restrains and suffocates trapped victims inside its body for automatic damage every round.',
+        weaknesses: 'Cold damage (Chromatic Orb — Cold) partially freezes and stiffens its body; focus flanking melee strikes to destroy it quickly before engulfed allies suffocate.',
+        harvested: null,
+        visuals: [
+          { label: 'Pixie Queen and Water Elemental', url: 'https://drive.google.com/file/d/1GDilUdIdlrJIPZRk_PvjiMfj9t_YaFjE/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'b-eels',
+        status: 'encountered',
+        updated: false,
+        name: 'Giant Eels & Giant White Moray Eel',
+        type: 'Large & Huge Beasts',
+        seen: 'Sessions 9–10 (Eelhold Lake)',
+        behavior: 'Aggressive lake eels provoked by arcane vibrations; the Giant White Moray Eel is a massive pale apex predator from the deep lake floor.',
+        capabilities: 'Leap at boats while using water for cover. The Huge White Moray Eel clamps/grapples a target in its jaws and dives 30–40 feet down to drown and bite them underwater.',
+        weaknesses: 'Nets automatically fail on Huge/Giant beasts — rope teammates to the boat. Sleep stalled the Moray Eel early, Mind Sliver (Intelligence save) worked reliably underwater, and Vorn attacked its insides from within its mouth without disadvantage.',
+        harvested: 'Fillets cooked into Unagi plus a preserved bioluminescent Glow Sack.',
+        visuals: []
+      },
+      {
+        id: 'b-hobgoblins',
+        status: 'encountered',
+        updated: false,
+        name: 'Iron Phalanx Hobgoblins',
+        type: 'Goblinoids',
+        seen: 'Sessions 3 & 8 (Hog Brook & Krynen\'s Farm)',
+        behavior: 'Disciplined mercenary squad bearing sword-and-axe shields; corpses smelled fishy; hunt spellcasters from a camp deep in Thornwood. Khargus Vox fled into the fog once Zarkon died and dire wolves arrived.',
+        capabilities: 'Heavy chain mail and shields; Martial Advantage deals massive bonus damage when an ally stands next to their target. Scouts fire two longbow shots per turn from darkness. Zarkon fought with dual blades including a lightning-sparking scimitar; Khargus Vox beat bone drums for Shatter, Chant of Dread (Wisdom save), and Incite Allies.',
+        weaknesses: 'Never let them flank or stand in pairs — isolating individuals strips their deadliest damage spike. Expose hidden scouts beyond darkvision range with torches or Moonbeam; use Sleep or Entangle early on clusters (Khargus resisted Charm Person).',
+        harvested: 'Carried silvered spears and longswords.',
+        visuals: [
+          { label: 'Night Ambush', url: 'https://drive.google.com/file/d/1g0p2YgCsh168_BvqUOF803zzRPWAqdID/view?usp=drive_link' },
+          { label: 'Peril at the Farms', url: 'https://drive.google.com/file/d/1XGuemjaFtxvyk5cPIaQj7n57NB6DlIHz/view?usp=drive_link' },
+          { label: "The Vigil's Thorn", url: 'https://www.dndbeyond.com/magic-items/11489958-the-vigils-thorn' }
+        ]
+      },
+      {
+        id: 'b-ankhegs',
+        status: 'encountered',
+        updated: false,
+        name: 'Ankhegs',
+        type: 'Large Monstrosities',
+        seen: 'Sessions 6–7 (Howler\'s Moor)',
+        behavior: 'Horse-sized burrowing insectoids hunting in packs of three beneath moorland; preceded by a distinct underground humming sound right before bursting up from 15–20 ft northwest tunnels.',
+        capabilities: 'Crushing mandible bites and a recharging acid spray (Dexterity save for half damage; dropped Rex and severely burned Lyntern). Can burrow 5 feet underground mid-fight for cover.',
+        weaknesses: 'Spread out to avoid grouped acid sprays; burst them down with heavy melee (Action Surge, Flurry of Blows) or Ice Knife and Sleep before acid recharges.',
+        harvested: 'Mandible meat cut free of acid sacs by Vorn and Aruku for Ankheg bisque.',
+        visuals: [
+          { label: 'Kidnappings on the Moor', url: 'https://drive.google.com/file/d/19Sh5jM3_aUAYSd6PesUkSX11FcsOeEZs/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'b-vultures',
+        status: 'encountered',
+        updated: false,
+        name: 'Giant Vultures',
+        type: 'Large Beasts',
+        seen: 'Sessions 6–7 (Howler\'s Moor)',
+        behavior: 'Opportunistic scavengers circling 40–160 feet overhead around corpses and attacking alongside Ankhegs.',
+        capabilities: 'Fast 120-foot swoops, Pack Tactics advantage near allies, and diseased strikes that inflict the Poisoned condition until the next turn.',
+        weaknesses: 'Casting Sleep mid-flight drops them 40 feet for falling damage and leaves them prone; nets within 15 feet also restrain them cleanly.',
+        harvested: 'Vorn cooked vulture liver, granting diners a next-day bonus to Charisma saving throws.',
+        visuals: []
+      },
+      {
+        id: 'b-worgs',
+        status: 'encountered',
+        updated: false,
+        name: 'Worgs & Worg Alphas',
+        type: 'Monstrosities',
+        seen: 'Sessions 4–5, 8 & 11 (Patchwork Hills, Krynen\'s Farm & Harlow Woods)',
+        behavior: 'Oversized, calculating wolf-beasts that coordinate via resonant howls and serve as goblinoid mounts; understand Goblin and yield or flee if their riders and alphas fall.',
+        capabilities: 'Fast chargers (up to 100-ft dash); bites knock targets prone on a failed Strength save or grant allies advantage.',
+        weaknesses: 'Vulnerable to long-range kiting, caltrops baited with Minor Illusion, speed-slowing bow shots, Sleep, and thorny armor retaliation.',
+        harvested: 'Cleaned Alpha Worg pelt taken in Session 5.',
+        visuals: [
+          { label: 'Worgs Running Down the Hill', url: 'https://drive.google.com/thumbnail?id=10WEQEYxuKrFxulRCCV_6hDAXQjIPuykS&sz=w3000' }
+        ]
+      },
+      {
+        id: 'b-werebear',
+        status: 'encountered',
+        updated: false,
+        name: 'Werebear (Maxim Krynen)',
+        type: 'Shapechanger',
+        seen: 'Session 3 (Eastern Thornwood)',
+        behavior: 'Nine-foot brown bear-hybrid leaving deep bark gouges and overturned boulders; transforms from panic or stress without needing a full moon. Normally non-malicious, reverting to a frightened 14-year-old boy once restrained and soothed.',
+        capabilities: 'Crushing strength — killed four armored hobgoblins and bit through a leader\'s shield while wounded.',
+        weaknesses: 'Silvered weapons wound him deeply; non-lethal capture requires at least two nets thrown within 15 feet (Dexterity save) while a fast ally dodges to draw his charge.',
+        harvested: null,
+        visuals: [
+          { label: 'Capturing the Werebear', url: 'https://drive.google.com/file/d/11Jj_GljMqbAn5Ae9aqFr86X5N2ljDmP4/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'b-moonring',
+        status: 'encountered',
+        updated: false,
+        name: 'Moon Ring Goblins',
+        type: 'Goblinoids',
+        seen: 'Sessions 5–7 (Patchwork Hills Cave)',
+        behavior: 'Blue-painted runaway goblins scavenging rats and grass; cowardly and eager to parley rather than fight.',
+        capabilities: 'Sentries fell instantly to Sleep and grappling; Shaman Burukkleyet casts Detect Magic and minor priestly tricks.',
+        weaknesses: 'Friendly trade resolved conflict without bloodshed.',
+        harvested: null,
+        visuals: [
+          { label: 'Goblins of the Ring', url: 'https://drive.google.com/file/d/1YMZ28BjXPohJxt2I2rcY55Oa-XeJhBwf/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'b-direwolves',
+        status: 'encountered',
+        updated: false,
+        name: 'Dire Wolves (Belshar, Arlin & Pack)',
+        type: 'Large Beasts',
+        seen: 'Sessions 3 & 8 (Thornwood & Krynen\'s Farm)',
+        behavior: 'Huge gray wolves bonded to druid Oleanne; keen scent detects ambushes early even in freezing rain.',
+        capabilities: 'Charge in pairs using Pack Tactics for advantage and savage throat strikes, though heavy hobgoblin armor can turn aside glancing bites.',
+        weaknesses: 'Allied to Oleanne and the party.',
+        harvested: null,
+        visuals: []
+      },
+      {
+        id: 'b-bandits',
+        status: 'encountered',
+        updated: false,
+        name: "Carlanis's Road Bandits",
+        type: 'Humanoids',
+        seen: 'Session 1 (Road to Milborne)',
+        behavior: 'Hired ruffians claiming they were recruited to catch "necromancers" and magic users; smelled strangely of rotting fish; poor morale once Carlanis died (two surrendered, including Sven).',
+        capabilities: 'Lightly armored roadside ambushers.',
+        weaknesses: 'Folded quickly against focused gunfire and melee strikes.',
+        harvested: null,
+        visuals: []
+      },
+      {
+        id: 'b-spectral-bear',
+        status: 'rumored',
+        updated: true,
+        name: "Spectral Great Bear of Torsky's Cavern",
+        type: 'Sighted Non-Hostile Spirit',
+        seen: "Session 14 (Cavern Beneath Torsky's Cabin)",
+        behavior: 'Ghostly great bear head of swirling emerald-green fire hovering over the spring-fed limestone slab beneath Torsky\'s hut; roared silently in pain and fury at the feral wererats spilling blood on its stone.',
+        capabilities: 'Unconfirmed — non-hostile spirit awaiting interaction at the start of Session 15.',
+        weaknesses: 'Not an enemy.',
+        harvested: null,
+        visuals: []
+      },
+      {
+        id: 'b-bugbear-warband',
+        status: 'rumored',
+        updated: false,
+        name: 'Great Rock Dale Bugbear Warband',
+        type: 'Sighted from Cliff Rim',
+        seen: 'Great Rock Dale Interlude',
+        behavior: 'Observed patrolling the southern basin in force alongside allied Iron Phalanx hobgoblins: towering, shaggy bugbear brutes soaking heavy hits and hauling spiked weapons and shields; lean, agile bugbear hunters vaulting silently across boulders and scaling jagged limestone ledges with heavy longbows; and a massive, battle-scarred bugbear huntmaster riding an enormous cave bear with calm, effortless control.',
+        capabilities: 'Unconfirmed in combat — coordinated heavy brutes, agile longbow hunters, and mounted cave-bear huntmaster.',
+        weaknesses: 'Unconfirmed.',
+        harvested: null,
+        visuals: [
+          { label: 'Bugbear Huntmaster', url: 'https://drive.google.com/file/d/1arG8aVmpYYub0c5FFnTVKne7Dl2UBBUD/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 'b-aarakocra',
+        status: 'rumored',
+        updated: false,
+        name: 'Aarakocra of Featherfall',
+        type: "Sighted & Shiraz's Account",
+        seen: 'Sessions 9–10',
+        behavior: 'Winged bird-folk from the Elemental Plane of Air (8 adults and 4 juveniles on a 300-foot sheer cliff); high-altitude flyers whose leaders Corvus and Nighthawk recently turned hostile for unknown reasons.',
+        capabilities: 'Unconfirmed in combat — high-altitude flight and cliffside terrain advantage.',
+        weaknesses: 'Unconfirmed — Kestrel appeared unhappy with the rift.',
+        harvested: null,
+        visuals: []
+      },
+      {
+        id: 'b-kenku',
+        status: 'rumored',
+        updated: false,
+        name: 'Kenku Kidnappers',
+        type: 'Feathers & Tracks',
+        seen: 'Sessions 6–7 (Howler\'s Moor)',
+        behavior: 'Wingless raven-folk thugs known for voice mimicry; black feathers, bird-like tracks, canine prints, and slashing wounds marked the murder of the Lathander guards before the trail headed south and vanished.',
+        capabilities: 'Unconfirmed in combat — likely operate with canines and voice mimicry.',
+        weaknesses: 'Unconfirmed.',
+        harvested: null,
+        visuals: []
+      },
+      {
+        id: 'b-orcs-bugbears',
+        status: 'rumored',
+        updated: false,
+        name: 'Bloodskull Orcs & Head-Takers Bugbears',
+        type: 'Gruumsh Symbols & Scouting Reports',
+        seen: 'Sessions 2, 10–12 & Great Rock Dale Interlude',
+        behavior: 'Brutal humanoid tribes warring in the southern Great Rock Dale; enslave goblins and historically stole the Rosestone. Familiar scouting during the Great Rock Dale Interlude witnessed a band of heavy orcs cut down to the last warrior by bugbears backed by Iron Phalanx archers.',
+        capabilities: 'Unconfirmed in combat.',
+        weaknesses: 'Unconfirmed — southern orc presence appears shattered by the bugbear-hobgoblin alliance.',
+        harvested: null,
+        visuals: []
+      },
+      {
+        id: 'b-spiders',
+        status: 'rumored',
+        updated: false,
+        name: 'Giant Thornwood Spiders',
+        type: 'Local Warnings',
+        seen: 'Sessions 2–3 (Deep Southern Thornwood)',
+        behavior: 'Man-eating spiders rumored to grow as big as draft horses in the gloomy southern Thornwood, though avoidable if travelers stay clear of their territory.',
+        capabilities: 'Unconfirmed in combat.',
+        weaknesses: 'Avoidable by staying out of deep southern Thornwood.',
+        harvested: null,
+        visuals: []
+      },
+      {
+        id: 'b-guildmaster',
+        status: 'rumored',
+        updated: false,
+        name: "Tauster's Former Guild Master",
+        type: "Tauster's Warning",
+        seen: 'Sessions 2 & 7',
+        behavior: 'Unnamed archmage in red robes with golden trim, a full white beard, and devil-like beady eyes.',
+        capabilities: 'High-level archmage; Tauster casts daily Detect Scrying to evade him.',
+        weaknesses: 'Tauster warns fighting him is suicide and urges immediate flight on sight.',
+        harvested: null,
+        visuals: []
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'terror_below_codex_notes_v1';
+
+    function loadNotes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveNotes(notes) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    const state = {
+      activeTab: 'quests',
+      questFilter: 'active', // 'active' | 'completed' | 'mysteries'
+      selectedQuestId: 'q-spire',
+      selectedMysteryId: 'm-visions',
+      npcRegion: 'all', // 'all' | 'milborne' | 'thurmaster' | 'wilds' | 'other'
+      selectedNpcId: 'npc-lafayer',
+      handoutCategory: 'all',
+      loreSubTab: 'timeline',
+      bestiaryFilter: 'encountered',
+      selectedBestiaryId: 'b-wererats',
+      selectedPcId: 'pc-vorn',
+      remindersSubTab: 'reminders', // 'reminders' | 'notes'
+      onlyUpdatedS14: false,
+      searchQuery: '',
+      modalHandoutId: null,
+      notesFilter: 'all',
+      playerNotes: loadNotes()
+    };
+
+    const S14_TOTAL =
+      QUESTS.filter(q => q.updated).length +
+      MYSTERIES.filter(m => m.updated).length +
+      NPCS.filter(n => n.updated).length +
+      HANDOUTS.filter(h => h.updated).length +
+      TIMELINE.filter(t => t.updated).length +
+      BESTIARY.filter(b => b.updated).length +
+      PARTY_CHRONICLES.filter(p => p.updated).length +
+      REMINDERS.filter(r => r.updated).length;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function esc(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-2.5 rounded-lg bg-[#1f1b15] border border-amber-500/45 text-amber-100 text-sm shadow-xl flex items-center gap-2';
+      el.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>${esc(message)}</span>`;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+
+    function getHandoutById(id) {
+      return HANDOUTS.find(h => h.id === id);
+    }
+
+    function categoryLabel(cat) {
+      const map = {
+        maps: 'Map',
+        documents: 'Letter / Document',
+        reports: 'Report & Folklore',
+        artifacts: 'Artifact & Clue'
+      };
+      return map[cat] || cat;
+    }
+
+    function categoryIcon(cat) {
+      const map = {
+        maps: 'map',
+        documents: 'scroll-text',
+        reports: 'file-text',
+        artifacts: 'gem'
+      };
+      return map[cat] || 'file';
+    }
+
+    function regionLabel(r) {
+      const map = {
+        milborne: 'Milborne',
+        thurmaster: 'Thurmaster',
+        wilds: 'Haranshire Wilds & Keep',
+        other: 'Other Allies & Factions'
+      };
+      return map[r] || r;
+    }
+
+    function renderLinkedHandoutChips(ids) {
+      if (!ids || ids.length === 0) return '';
+      return `
+        <div class="mt-4 pt-4 border-t border-amber-500/15">
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-2">Linked Handouts &amp; Evidence</div>
+          <div class="flex flex-wrap gap-2">
+            ${ids.map(hid => {
+              const h = getHandoutById(hid);
+              if (!h) return '';
+              return `
+                <button
+                  type="button"
+                  data-open-handout="${esc(h.id)}"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/30 transition"
+                >
+                  <i data-lucide="${categoryIcon(h.category)}" class="w-3.5 h-3.5 text-amber-400"></i>
+                  <span>${esc(h.title)}</span>
+                  ${h.updated ? '<span class="ml-1 px-1 rounded bg-red-900/60 text-red-200 text-[10px]">S14</span>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExternalLinks(links) {
+      if (!links || links.length === 0) return '';
+      return `
+        <div class="mt-3 flex flex-wrap gap-2">
+          ${links.map(l => `
+            <a
+              href="${esc(l.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium bg-stone-800/90 hover:bg-stone-700/90 text-stone-200 border border-stone-600/50 transition"
+            >
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>${esc(l.label)}</span>
+            </a>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB RENDERERS
+    // =========================================================================
+    function renderQuestsTab() {
+      const activeCount = QUESTS.filter(q => q.status === 'active' && (!state.onlyUpdatedS14 || q.updated)).length;
+      const completedCount = QUESTS.filter(q => q.status === 'completed' && (!state.onlyUpdatedS14 || q.updated)).length;
+      const mysteryCount = MYSTERIES.filter(m => !state.onlyUpdatedS14 || m.updated).length;
+
+      const isMysteryMode = state.questFilter === 'mysteries';
+
+      let listHtml = '';
+      let detailHtml = '';
+
+      if (isMysteryMode) {
+        const filtered = MYSTERIES.filter(m => !state.onlyUpdatedS14 || m.updated);
+        let selected = filtered.find(m => m.id === state.selectedMysteryId) || filtered[0] || null;
+        if (selected) state.selectedMysteryId = selected.id;
+
+        listHtml = filtered.length === 0
+          ? `<div class="py-10 text-center text-sm text-stone-400">No mysteries match the Session 14 filter.</div>`
+          : `<div class="space-y-2 max-h-[68vh] overflow-y-auto custom-scroll pr-1">
+              ${filtered.map(m => {
+                const isSel = selected && selected.id === m.id;
+                return `
+                  <button
+                    type="button"
+                    data-select-mystery="${esc(m.id)}"
+                    class="w-full text-left p-3.5 rounded-lg crpg-card ${isSel ? 'crpg-card-selected' : ''}"
+                  >
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="font-crpg text-sm font-semibold ${isSel ? 'text-amber-200' : 'text-stone-100'} leading-snug">${esc(m.title)}</h3>
+                      ${m.updated ? '<span class="badge-updated px-1.5 py-0.5 rounded shrink-0">UPDATED</span>' : ''}
+                    </div>
+                    <div class="mt-1.5 flex items-center gap-2 text-xs text-stone-400">
+                      <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-500/70 shrink-0"></i>
+                      <span class="truncate">${esc(m.sessions)}</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>`;
+
+        detailHtml = !selected
+          ? `<div class="py-16 text-center text-stone-400 text-sm">Select a mystery to inspect known clues.</div>`
+          : `
+            <div class="pb-4 border-b border-amber-500/20">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-purple-950/70 text-purple-200 border border-purple-500/35">Unsolved Mystery</span>
+                <span class="text-xs text-stone-400">${esc(selected.sessions)}</span>
+                ${selected.updated ? '<span class="badge-updated px-2 py-0.5 rounded">UPDATED IN SESSION 14</span>' : ''}
+              </div>
+              <h2 class="font-crpg text-xl sm:text-2xl font-bold text-amber-100">${esc(selected.title)}</h2>
+            </div>
+            <p class="mt-4 text-sm text-stone-200 leading-relaxed">${esc(selected.details)}</p>
+            ${renderExternalLinks(selected.externalLinks)}
+            ${renderLinkedHandoutChips(selected.linkedHandouts)}
+          `;
+      } else {
+        const filtered = QUESTS.filter(q => q.status === state.questFilter && (!state.onlyUpdatedS14 || q.updated));
+        let selected = filtered.find(q => q.id === state.selectedQuestId) || filtered[0] || null;
+        if (selected) state.selectedQuestId = selected.id;
+
+        listHtml = filtered.length === 0
+          ? `<div class="py-10 text-center text-sm text-stone-400">No ${state.questFilter} quests match the Session 14 filter.</div>`
+          : `<div class="space-y-2 max-h-[68vh] overflow-y-auto custom-scroll pr-1">
+              ${filtered.map(q => {
+                const isSel = selected && selected.id === q.id;
+                return `
+                  <button
+                    type="button"
+                    data-select-quest="${esc(q.id)}"
+                    class="w-full text-left p-3.5 rounded-lg crpg-card ${isSel ? 'crpg-card-selected' : ''}"
+                  >
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="font-crpg text-sm font-semibold ${isSel ? 'text-amber-200' : 'text-stone-100'} leading-snug">${esc(q.title)}</h3>
+                      ${q.updated ? '<span class="badge-updated px-1.5 py-0.5 rounded shrink-0">UPDATED</span>' : ''}
+                    </div>
+                    <div class="mt-1.5 flex items-center gap-2 text-xs text-stone-400">
+                      <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-500/70 shrink-0"></i>
+                      <span class="truncate">${esc(q.sessions)}</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>`;
+
+        detailHtml = !selected
+          ? `<div class="py-16 text-center text-stone-400 text-sm">Select a quest to inspect its full log.</div>`
+          : `
+            <div class="flex items-start justify-between gap-3 flex-wrap pb-4 border-b border-amber-500/20">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap mb-1">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider ${selected.status === 'active' ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-500/35' : 'bg-stone-800 text-stone-300 border border-stone-600/50'}">
+                    ${selected.status === 'active' ? 'Active Quest' : 'Completed'}
+                  </span>
+                  <span class="text-xs text-stone-400">${esc(selected.sessions)}</span>
+                  ${selected.updated ? '<span class="badge-updated px-2 py-0.5 rounded">UPDATED IN SESSION 14</span>' : ''}
+                </div>
+                <h2 class="font-crpg text-xl sm:text-2xl font-bold text-amber-100">${esc(selected.title)}</h2>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-4 text-sm leading-relaxed">
+              <div class="p-3 rounded-lg bg-[#12100d] border border-amber-500/15">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-400/80 mb-0.5">Quest Giver / Source</div>
+                <div class="text-stone-200">${esc(selected.giver)}</div>
+              </div>
+
+              <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-1">Objective</h3>
+                <p class="text-stone-200">${esc(selected.goal)}</p>
+              </div>
+
+              <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-1">Journal Progress</h3>
+                <p class="text-stone-300">${esc(selected.progress)}</p>
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-amber-950/25 border border-amber-500/30">
+                <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">
+                  <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                  <span>${selected.status === 'active' ? 'Next Lead' : 'Outcome &amp; Rewards'}</span>
+                </div>
+                <p class="text-amber-100/95">${esc(selected.nextSteps)}</p>
+              </div>
+
+              ${renderExternalLinks(selected.externalLinks)}
+              ${renderLinkedHandoutChips(selected.linkedHandouts)}
+            </div>
+          `;
+      }
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 crpg-panel rounded-xl p-4 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+              <div class="inline-flex rounded-lg bg-[#110f0d] p-1 border border-amber-500/20 flex-wrap">
+                <button type="button" data-quest-filter="active" class="px-3 py-1.5 rounded-md text-xs font-semibold transition ${state.questFilter === 'active' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200'}">
+                  Active (${activeCount})
+                </button>
+                <button type="button" data-quest-filter="completed" class="px-3 py-1.5 rounded-md text-xs font-semibold transition ${state.questFilter === 'completed' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200'}">
+                  Completed (${completedCount})
+                </button>
+                <button type="button" data-quest-filter="mysteries" class="px-3 py-1.5 rounded-md text-xs font-semibold transition ${state.questFilter === 'mysteries' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200'}">
+                  Mysteries (${mysteryCount})
+                </button>
+              </div>
+              ${state.onlyUpdatedS14 ? '<span class="text-[11px] text-red-300 font-medium">Session 14</span>' : ''}
+            </div>
+            ${listHtml}
+          </div>
+
+          <div class="lg:col-span-7 crpg-panel rounded-xl p-5 sm:p-6">
+            ${detailHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNpcsTab() {
+      const regions = [
+        { id: 'all', label: 'All', count: NPCS.filter(n => !state.onlyUpdatedS14 || n.updated).length },
+        { id: 'milborne', label: 'Milborne', count: NPCS.filter(n => n.region === 'milborne' && (!state.onlyUpdatedS14 || n.updated)).length },
+        { id: 'thurmaster', label: 'Thurmaster', count: NPCS.filter(n => n.region === 'thurmaster' && (!state.onlyUpdatedS14 || n.updated)).length },
+        { id: 'wilds', label: 'Wilds & Keep', count: NPCS.filter(n => n.region === 'wilds' && (!state.onlyUpdatedS14 || n.updated)).length },
+        { id: 'other', label: 'Other', count: NPCS.filter(n => n.region === 'other' && (!state.onlyUpdatedS14 || n.updated)).length }
+      ];
+
+      const filtered = NPCS.filter(n => {
+        if (state.onlyUpdatedS14 && !n.updated) return false;
+        if (state.npcRegion !== 'all' && n.region !== state.npcRegion) return false;
+        return true;
+      });
+
+      let selected = filtered.find(n => n.id === state.selectedNpcId) || filtered[0] || null;
+      if (selected) state.selectedNpcId = selected.id;
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            ${regions.map(r => `
+              <button
+                type="button"
+                data-npc-region="${r.id}"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${state.npcRegion === r.id ? 'bg-amber-500/20 text-amber-200 border-amber-500/50' : 'bg-[#171411] text-stone-400 border-amber-500/15 hover:text-stone-200'}"
+              >
+                ${esc(r.label)} <span class="ml-1 opacity-75">(${r.count})</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left NPC List -->
+            <div class="lg:col-span-5 crpg-panel rounded-xl p-4">
+              ${filtered.length === 0 ? `
+                <div class="py-10 text-center text-sm text-stone-400">No NPCs match the current filter.</div>
+              ` : `
+                <div class="space-y-2 max-h-[66vh] overflow-y-auto custom-scroll pr-1">
+                  ${filtered.map(n => {
+                    const isSel = selected && selected.id === n.id;
+                    return `
+                      <button
+                        type="button"
+                        data-select-npc="${esc(n.id)}"
+                        class="w-full text-left p-3.5 rounded-lg crpg-card ${isSel ? 'crpg-card-selected' : ''}"
+                      >
+                        <div class="flex items-start justify-between gap-2">
+                          <h3 class="font-crpg text-sm font-semibold ${isSel ? 'text-amber-200' : 'text-stone-100'} leading-snug">${esc(n.name)}</h3>
+                          ${n.updated ? '<span class="badge-updated px-1.5 py-0.5 rounded shrink-0">S14</span>' : ''}
+                        </div>
+                        <div class="mt-1 text-xs text-stone-400 truncate">${esc(n.role)} · ${esc(n.location)}</div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+
+            <!-- Right NPC Dossier -->
+            <div class="lg:col-span-7 crpg-panel rounded-xl p-5 sm:p-6">
+              ${!selected ? `
+                <div class="py-16 text-center text-stone-400 text-sm">Select an NPC to view known details.</div>
+              ` : `
+                <div class="pb-4 border-b border-amber-500/20">
+                  <div class="flex items-center gap-2 flex-wrap mb-1">
+                    <span class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">${esc(regionLabel(selected.region))}</span>
+                    <span class="text-xs text-stone-400">${esc(selected.sessions)}</span>
+                    ${selected.updated ? '<span class="badge-updated px-2 py-0.5 rounded">UPDATED IN SESSION 14</span>' : ''}
+                  </div>
+                  <h2 class="font-crpg text-xl sm:text-2xl font-bold text-amber-100">${esc(selected.name)}</h2>
+                  <p class="text-xs text-amber-300/90 mt-1">${esc(selected.role)} · ${esc(selected.location)}</p>
+                </div>
+
+                <div class="mt-4 space-y-4 text-sm leading-relaxed">
+                  <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-1">What the Party Knows</h3>
+                    <p class="text-stone-200">${esc(selected.details)}</p>
+                  </div>
+
+                  ${selected.notes ? `
+                    <div class="p-3.5 rounded-lg bg-amber-950/25 border border-amber-500/30">
+                      <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                        <span>Party Note / Open Thread</span>
+                      </div>
+                      <p class="text-amber-100/95">${esc(selected.notes)}</p>
+                    </div>
+                  ` : ''}
+
+                  ${selected.media && selected.media.length > 0 ? `
+                    <div class="pt-2">
+                      <div class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-1">Portraits &amp; Media</div>
+                      ${renderExternalLinks(selected.media)}
+                    </div>
+                  ` : ''}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHandoutsTab() {
+      const cats = [
+        { id: 'all', label: 'All Found', count: HANDOUTS.filter(h => !state.onlyUpdatedS14 || h.updated).length },
+        { id: 'maps', label: 'Maps', count: HANDOUTS.filter(h => h.category === 'maps' && (!state.onlyUpdatedS14 || h.updated)).length },
+        { id: 'documents', label: 'Letters & Journals', count: HANDOUTS.filter(h => h.category === 'documents' && (!state.onlyUpdatedS14 || h.updated)).length },
+        { id: 'reports', label: 'Reports & Folklore', count: HANDOUTS.filter(h => h.category === 'reports' && (!state.onlyUpdatedS14 || h.updated)).length },
+        { id: 'artifacts', label: 'Artifacts & Clues', count: HANDOUTS.filter(h => h.category === 'artifacts' && (!state.onlyUpdatedS14 || h.updated)).length }
+      ];
+
+      const filtered = HANDOUTS.filter(h => {
+        if (state.onlyUpdatedS14 && !h.updated) return false;
+        if (state.handoutCategory !== 'all' && h.category !== state.handoutCategory) return false;
+        return true;
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              ${cats.map(c => `
+                <button
+                  type="button"
+                  data-handout-cat="${c.id}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${state.handoutCategory === c.id ? 'bg-amber-500/20 text-amber-200 border-amber-500/50' : 'bg-[#171411] text-stone-400 border-amber-500/15 hover:text-stone-200'}"
+                >
+                  ${esc(c.label)} <span class="ml-1 opacity-75">(${c.count})</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="text-xs text-stone-400">Click any item to view its verbatim text or open the original file in Google Drive.</div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="crpg-panel rounded-xl py-12 text-center text-sm text-stone-400">No handouts match the current filter.</div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${filtered.map(h => `
+                <div
+                  role="button"
+                  tabindex="0"
+                  data-open-handout="${esc(h.id)}"
+                  class="crpg-card rounded-xl p-4 flex flex-col justify-between cursor-pointer group"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                        <i data-lucide="${categoryIcon(h.category)}" class="w-3.5 h-3.5"></i>
+                        <span>${esc(categoryLabel(h.category))}</span>
+                      </span>
+                      <div class="flex items-center gap-1.5">
+                        ${h.updated ? '<span class="badge-updated px-1.5 py-0.5 rounded">NEW S14</span>' : ''}
+                        <span class="text-[11px] text-stone-500 font-mono">${esc(h.code)}</span>
+                      </div>
+                    </div>
+                    <h3 class="font-crpg text-base font-semibold text-amber-100 group-hover:text-amber-200 transition">${esc(h.title)}</h3>
+                    <div class="mt-2.5 flex items-start gap-2 text-xs text-stone-300 leading-relaxed">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-500/80 mt-0.5 shrink-0"></i>
+                      <span>${esc(h.foundWhere)}</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-amber-500/15 flex items-center justify-between gap-2 text-xs">
+                    <span class="text-stone-400">${esc(h.session)}</span>
+                    <span class="text-amber-300 font-medium inline-flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition">
+                      <span>${h.transcription ? 'Read &amp; Open' : 'Open File'}</span>
+                      <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderLoreTab() {
+      const timelineItems = TIMELINE.filter(t => !state.onlyUpdatedS14 || t.updated);
+
+      return `
+        <div class="space-y-4">
+          <div class="inline-flex rounded-lg bg-[#14120f] p-1 border border-amber-500/20">
+            <button type="button" data-lore-sub="timeline" class="px-4 py-1.5 rounded-md text-xs font-semibold transition ${state.loreSubTab === 'timeline' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200'}">
+              Historical Timeline (${timelineItems.length})
+            </button>
+            <button type="button" data-lore-sub="factions" class="px-4 py-1.5 rounded-md text-xs font-semibold transition ${state.loreSubTab === 'factions' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200'}">
+              Factions, Groups &amp; Deities (${FACTIONS.length})
+            </button>
+          </div>
+
+          ${state.loreSubTab === 'timeline' ? `
+            <div class="crpg-panel rounded-xl p-5 sm:p-6">
+              <div class="relative border-l-2 border-amber-500/30 pl-5 space-y-6 ml-2">
+                ${timelineItems.map(item => `
+                  <div class="relative">
+                    <div class="w-3 h-3 rounded-full ${item.updated ? 'bg-red-500 ring-4 ring-red-500/25' : 'bg-amber-400 ring-4 ring-amber-500/15'} absolute -left-[27px] top-1.5"></div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs font-bold uppercase tracking-wider text-amber-400">${esc(item.era)}</span>
+                      ${item.updated ? '<span class="badge-updated px-1.5 py-0.5 rounded">UPDATED S14</span>' : ''}
+                      <span class="text-xs text-stone-500">· ${esc(item.source)}</span>
+                    </div>
+                    <h3 class="font-crpg text-base font-semibold text-amber-100 mt-0.5">${esc(item.event)}</h3>
+                    <p class="mt-1 text-sm text-stone-300 leading-relaxed">${esc(item.details)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${FACTIONS.map(f => `
+                <div class="crpg-panel rounded-xl p-5 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-crpg text-base font-bold text-amber-200 mb-2">${esc(f.name)}</h3>
+                    <p class="text-sm text-stone-300 leading-relaxed">${esc(f.summary)}</p>
+                  </div>
+                  ${f.linkedHandout ? renderLinkedHandoutChips([f.linkedHandout]) : ''}
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderBestiaryTab() {
+      const filtered = BESTIARY.filter(b => {
+        if (state.onlyUpdatedS14 && !b.updated) return false;
+        return b.status === state.bestiaryFilter;
+      });
+
+      const encCount = BESTIARY.filter(b => b.status === 'encountered' && (!state.onlyUpdatedS14 || b.updated)).length;
+      const rumCount = BESTIARY.filter(b => b.status === 'rumored' && (!state.onlyUpdatedS14 || b.updated)).length;
+
+      let selected = filtered.find(b => b.id === state.selectedBestiaryId) || filtered[0] || null;
+      if (selected) state.selectedBestiaryId = selected.id;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 crpg-panel rounded-xl p-4">
+            <div class="inline-flex rounded-lg bg-[#110f0d] p-1 border border-amber-500/20 mb-3">
+              <button type="button" data-bestiary-filter="encountered" class="px-3 py-1.5 rounded-md text-xs font-semibold transition ${state.bestiaryFilter === 'encountered' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200'}">
+                Encountered (${encCount})
+              </button>
+              <button type="button" data-bestiary-filter="rumored" class="px-3 py-1.5 rounded-md text-xs font-semibold transition ${state.bestiaryFilter === 'rumored' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200'}">
+                Rumored &amp; Sighted (${rumCount})
+              </button>
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div class="py-10 text-center text-sm text-stone-400">No bestiary entries match the current filter.</div>
+            ` : `
+              <div class="space-y-2 max-h-[68vh] overflow-y-auto custom-scroll pr-1">
+                ${filtered.map(b => {
+                  const isSel = selected && selected.id === b.id;
+                  return `
+                    <button
+                      type="button"
+                      data-select-bestiary="${esc(b.id)}"
+                      class="w-full text-left p-3.5 rounded-lg crpg-card ${isSel ? 'crpg-card-selected' : ''}"
+                    >
+                      <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-crpg text-sm font-semibold ${isSel ? 'text-amber-200' : 'text-stone-100'} leading-snug">${esc(b.name)}</h3>
+                        ${b.updated ? '<span class="badge-updated px-1.5 py-0.5 rounded shrink-0">UPDATED</span>' : ''}
+                      </div>
+                      <div class="mt-1 text-xs text-stone-400">${esc(b.type)} · ${esc(b.seen)}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+
+          <div class="lg:col-span-7 crpg-panel rounded-xl p-5 sm:p-6">
+            ${!selected ? `
+              <div class="py-16 text-center text-stone-400 text-sm">Select a creature to view player-observed tactics and lore.</div>
+            ` : `
+              <div class="pb-4 border-b border-amber-500/20">
+                <div class="flex items-center gap-2 flex-wrap mb-1">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">${esc(selected.type)}</span>
+                  <span class="text-xs text-stone-400">${esc(selected.seen)}</span>
+                  ${selected.updated ? '<span class="badge-updated px-2 py-0.5 rounded">UPDATED IN SESSION 14</span>' : ''}
+                </div>
+                <h2 class="font-crpg text-xl sm:text-2xl font-bold text-amber-100">${esc(selected.name)}</h2>
+                <p class="text-xs text-stone-400 mt-1">Player-perceived battlefield observations only (no raw stat blocks).</p>
+              </div>
+
+              <div class="mt-4 space-y-4 text-sm leading-relaxed">
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-1">Lore, Signs &amp; Behavior</h3>
+                  <p class="text-stone-300">${esc(selected.behavior)}</p>
+                </div>
+
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-1">Observed Capabilities</h3>
+                  <p class="text-stone-200">${esc(selected.capabilities)}</p>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-emerald-950/25 border border-emerald-500/30">
+                  <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1">
+                    <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                    <span>Known Weaknesses &amp; Tactics</span>
+                  </div>
+                  <p class="text-emerald-100/90">${esc(selected.weaknesses)}</p>
+                </div>
+
+                ${selected.harvested ? `
+                  <div class="p-3 rounded-lg bg-[#14120f] border border-amber-500/20">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">Harvested Parts &amp; Camp Dishes</div>
+                    <p class="text-stone-300">${esc(selected.harvested)}</p>
+                  </div>
+                ` : ''}
+
+                ${renderExternalLinks(selected.visuals)}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChroniclesTab() {
+      const filtered = PARTY_CHRONICLES.filter(p => !state.onlyUpdatedS14 || p.updated);
+      let selected = filtered.find(p => p.id === state.selectedPcId) || filtered[0] || null;
+      if (selected) state.selectedPcId = selected.id;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 crpg-panel rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="font-crpg text-sm font-semibold uppercase tracking-wider text-amber-300">The B-Team (${filtered.length})</h2>
+              ${state.onlyUpdatedS14 ? '<span class="text-[11px] text-red-300 font-medium">Session 14</span>' : ''}
+            </div>
+            <div class="space-y-2 max-h-[68vh] overflow-y-auto custom-scroll pr-1">
+              ${filtered.map(pc => {
+                const isSel = selected && selected.id === pc.id;
+                return `
+                  <button
+                    type="button"
+                    data-select-pc="${esc(pc.id)}"
+                    class="w-full text-left p-3.5 rounded-lg crpg-card ${isSel ? 'crpg-card-selected' : ''}"
+                  >
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="font-crpg text-sm font-semibold ${isSel ? 'text-amber-200' : 'text-stone-100'} leading-snug">${esc(pc.name)}</h3>
+                      ${pc.updated ? '<span class="badge-updated px-1.5 py-0.5 rounded shrink-0">S14</span>' : ''}
+                    </div>
+                    <div class="mt-1 text-xs text-stone-400">${esc(pc.subtitle)}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 crpg-panel rounded-xl p-5 sm:p-6">
+            ${!selected ? `
+              <div class="py-16 text-center text-stone-400 text-sm">Select a party member to inspect their chronicle.</div>
+            ` : `
+              <div class="pb-4 border-b border-amber-500/20">
+                <div class="flex items-center gap-2 flex-wrap mb-1">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">${esc(selected.subtitle)}</span>
+                  ${selected.updated ? '<span class="badge-updated px-2 py-0.5 rounded">UPDATED IN SESSION 14</span>' : ''}
+                </div>
+                <h2 class="font-crpg text-xl sm:text-2xl font-bold text-amber-100">${esc(selected.name)}</h2>
+              </div>
+
+              <div class="mt-4 space-y-5 text-sm leading-relaxed">
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-1.5">Character Snapshot &amp; Defining Traits</h3>
+                  <p class="text-stone-200">${esc(selected.snapshot)}</p>
+                </div>
+
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-1.5">Key Decisions &amp; Dialog Moments</h3>
+                  <ul class="space-y-1.5 list-disc list-inside text-stone-300">
+                    ${selected.decisions.map(d => `<li>${esc(d)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 mb-1.5">Combat Highlights &amp; Slain Foes</h3>
+                  <ul class="space-y-1.5 list-disc list-inside text-stone-300">
+                    ${selected.combat.map(c => `<li>${esc(c)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-amber-950/25 border border-amber-500/30">
+                  <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    <span>Running Titles, Memorable Moments &amp; Tallies</span>
+                  </div>
+                  <p class="text-amber-100/95">${esc(selected.titles)}</p>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRemindersTab() {
+      const remindersList = REMINDERS.filter(r => !state.onlyUpdatedS14 || r.updated);
+      const cats = ['all', 'Theory', 'Quest', 'NPC', 'Loot'];
+      const filteredNotes = state.playerNotes.filter(n => state.notesFilter === 'all' || n.category === state.notesFilter);
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="inline-flex rounded-lg bg-[#14120f] p-1 border border-amber-500/20">
+              <button type="button" data-reminders-sub="reminders" class="px-4 py-1.5 rounded-md text-xs font-semibold transition ${state.remindersSubTab === 'reminders' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200'}">
+                Party Reminders (${remindersList.length})
+              </button>
+              <button type="button" data-reminders-sub="notes" class="px-4 py-1.5 rounded-md text-xs font-semibold transition ${state.remindersSubTab === 'notes' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200'}">
+                Player Field Notes (${state.playerNotes.length})
+              </button>
+            </div>
+            <button type="button" data-jump-maps="true" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/35 transition">
+              <i data-lucide="map" class="w-3.5 h-3.5"></i>
+              <span>Open Party Maps (4)</span>
+            </button>
+          </div>
+
+          ${state.remindersSubTab === 'reminders' ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${remindersList.map(r => `
+                <div class="crpg-panel rounded-xl p-5 border ${r.updated ? 'border-red-500/40' : 'border-amber-500/20'}">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <h3 class="font-crpg text-sm font-bold text-amber-200">${esc(r.label)}</h3>
+                    ${r.updated ? '<span class="badge-updated px-1.5 py-0.5 rounded shrink-0">UPDATED S14</span>' : ''}
+                  </div>
+                  <p class="text-sm text-stone-300 leading-relaxed">${esc(r.text)}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-5 crpg-panel rounded-xl p-5">
+                <h2 class="font-crpg text-lg font-semibold text-amber-200 mb-1">Add Party Field Note</h2>
+                <p class="text-xs text-stone-400 mb-4">Preview of player contributions — saved locally in this browser.</p>
+
+                <form id="add-note-form" class="space-y-3">
+                  <div>
+                    <label for="note-title" class="block text-xs font-medium text-stone-300 mb-1">Title</label>
+                    <input id="note-title" type="text" required placeholder="e.g., Ask Count Parlfray about Spire Keep" class="w-full px-3 py-2 text-sm rounded-lg bg-[#12100d] border border-amber-500/25 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+                  </div>
+
+                  <div>
+                    <label for="note-category" class="block text-xs font-medium text-stone-300 mb-1">Tag</label>
+                    <select id="note-category" class="w-full px-3 py-2 text-sm rounded-lg bg-[#12100d] border border-amber-500/25 text-stone-100 focus:outline-none focus:border-amber-400">
+                      <option value="Theory">Theory</option>
+                      <option value="Quest">Quest</option>
+                      <option value="NPC">NPC</option>
+                      <option value="Loot">Loot</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="note-body" class="block text-xs font-medium text-stone-300 mb-1">Note</label>
+                    <textarea id="note-body" rows="4" required placeholder="Jot down a clue, NPC promise, or tactical idea..." class="w-full px-3 py-2 text-sm rounded-lg bg-[#12100d] border border-amber-500/25 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400"></textarea>
+                  </div>
+
+                  <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-stone-950 transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Save Field Note</span>
+                  </button>
+                </form>
+              </div>
+
+              <div class="lg:col-span-7 crpg-panel rounded-xl p-5">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                  <h2 class="font-crpg text-lg font-semibold text-amber-200">Saved Notes (${filteredNotes.length})</h2>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${cats.map(c => `
+                      <button type="button" data-notes-filter="${c}" class="px-2.5 py-1 rounded text-xs font-medium border transition ${state.notesFilter === c ? 'bg-amber-500/20 text-amber-200 border-amber-500/45' : 'bg-[#14120f] text-stone-400 border-amber-500/15 hover:text-stone-200'}">
+                        ${c === 'all' ? 'All' : c}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                ${filteredNotes.length === 0 ? `
+                  <div class="py-12 text-center text-sm text-stone-400 border border-dashed border-amber-500/20 rounded-lg">
+                    No party notes yet. Add a note on the left to test how players can log clues mid-session.
+                  </div>
+                ` : `
+                  <div class="space-y-3">
+                    ${filteredNotes.map(n => `
+                      <div class="p-4 rounded-lg bg-[#14120f] border border-amber-500/20">
+                        <div class="flex items-start justify-between gap-2">
+                          <div>
+                            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-1">${esc(n.category)}</span>
+                            <h3 class="font-semibold text-stone-100 text-sm">${esc(n.title)}</h3>
+                          </div>
+                          <button type="button" data-delete-note="${esc(n.id)}" aria-label="Delete note" class="p-1.5 rounded text-stone-400 hover:text-red-300 hover:bg-red-950/40 transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                        <p class="mt-2 text-sm text-stone-300 whitespace-pre-line">${esc(n.body)}</p>
+                        <div class="mt-2 text-[11px] text-stone-500">${esc(n.createdAt)}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // HANDOUT MODAL RENDERER (NO AI SUMMARIES — FOUND LOCATION + VERBATIM ONLY)
+    // =========================================================================
+    function renderModal() {
+      const modal = document.getElementById('handout-modal');
+      const content = document.getElementById('handout-modal-content');
+      if (!state.modalHandoutId) {
+        modal.classList.add('hidden');
+        return;
+      }
+
+      const h = getHandoutById(state.modalHandoutId);
+      if (!h) {
+        modal.classList.add('hidden');
+        return;
+      }
+
+      modal.classList.remove('hidden');
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-amber-500/25">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap mb-1">
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">${esc(categoryLabel(h.category))}</span>
+              <span class="text-xs text-stone-400 font-mono">${esc(h.code)}</span>
+              <span class="text-xs text-stone-400">· ${esc(h.session)}</span>
+              ${h.updated ? '<span class="badge-updated px-2 py-0.5 rounded">NEW S14</span>' : ''}
+            </div>
+            <h2 class="font-crpg text-xl sm:text-2xl font-bold text-amber-100">${esc(h.title)}</h2>
+          </div>
+          <button type="button" id="close-modal-btn" aria-label="Close modal" class="p-2 rounded-lg text-stone-400 hover:text-stone-100 hover:bg-stone-800 transition shrink-0">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="mt-4 p-3.5 rounded-lg bg-[#12100d] border border-amber-500/20 flex items-start gap-2.5">
+          <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 mt-0.5 shrink-0"></i>
+          <div class="text-sm">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-400/90 mb-0.5">Where Found / Received</div>
+            <div class="text-stone-200">${esc(h.foundWhere)}</div>
+          </div>
+        </div>
+
+        ${h.transcription ? `
+          <div class="mt-5 parchment-sheet rounded-lg p-5 sm:p-6">
+            <div class="text-[11px] font-semibold uppercase tracking-widest text-amber-900/75 mb-3">Verbatim Text</div>
+            <div class="font-parchment text-base sm:text-lg leading-relaxed whitespace-pre-line">${esc(h.transcription)}</div>
+          </div>
+        ` : `
+          <div class="mt-5 p-6 rounded-lg bg-[#14120f] border border-dashed border-amber-500/25 text-center">
+            <i data-lucide="${categoryIcon(h.category)}" class="w-8 h-8 text-amber-400/80 mx-auto mb-2"></i>
+            <p class="text-sm text-stone-300">Visual handout — open the original image in Google Drive to inspect it in full resolution.</p>
+          </div>
+        `}
+
+        <div class="mt-6 pt-4 border-t border-amber-500/20 flex items-center justify-between flex-wrap gap-3">
+          <a
+            href="${esc(h.driveUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-stone-950 transition"
+          >
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Open Original in Google Drive</span>
+          </a>
+          <button type="button" id="close-modal-footer-btn" class="px-4 py-2 rounded-lg text-sm font-medium bg-stone-800 hover:bg-stone-700 text-stone-200 transition">
+            Close
+          </button>
+        </div>
+      `;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // GLOBAL SEARCH
+    // =========================================================================
+    function renderSearchDropdown() {
+      const dropdown = document.getElementById('search-results-dropdown');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      if (!q) {
+        dropdown.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      const results = [];
+
+      QUESTS.forEach(item => {
+        const hay = `${item.title} ${item.giver} ${item.goal} ${item.progress} ${item.nextSteps}`.toLowerCase();
+        if (hay.includes(q)) results.push({ type: 'Quest', title: item.title, sub: item.sessions, action: 'quest', id: item.id, status: item.status });
+      });
+
+      MYSTERIES.forEach(item => {
+        const hay = `${item.title} ${item.details}`.toLowerCase();
+        if (hay.includes(q)) results.push({ type: 'Mystery', title: item.title, sub: item.sessions, action: 'mystery', id: item.id });
+      });
+
+      NPCS.forEach(item => {
+        const hay = `${item.name} ${item.role} ${item.location} ${item.details} ${item.notes || ''}`.toLowerCase();
+        if (hay.includes(q)) results.push({ type: 'NPC', title: item.name, sub: `${item.role} · ${item.location}`, action: 'npc', id: item.id });
+      });
+
+      HANDOUTS.forEach(item => {
+        const hay = `${item.title} ${item.foundWhere} ${item.transcription || ''}`.toLowerCase();
+        if (hay.includes(q)) results.push({ type: 'Handout', title: item.title, sub: item.foundWhere, action: 'handout', id: item.id });
+      });
+
+      BESTIARY.forEach(item => {
+        const hay = `${item.name} ${item.type} ${item.behavior} ${item.capabilities} ${item.weaknesses}`.toLowerCase();
+        if (hay.includes(q)) results.push({ type: 'Bestiary', title: item.name, sub: item.type, action: 'bestiary', id: item.id, status: item.status });
+      });
+
+      PARTY_CHRONICLES.forEach(item => {
+        const hay = `${item.name} ${item.subtitle} ${item.snapshot} ${item.decisions.join(' ')} ${item.combat.join(' ')} ${item.titles}`.toLowerCase();
+        if (hay.includes(q)) results.push({ type: 'PC', title: item.name, sub: item.subtitle, action: 'pc', id: item.id });
+      });
+
+      TIMELINE.forEach((item, idx) => {
+        const hay = `${item.era} ${item.event} ${item.details}`.toLowerCase();
+        if (hay.includes(q)) results.push({ type: 'Timeline', title: `${item.era}: ${item.event}`, sub: item.source, action: 'lore', id: String(idx) });
+      });
+
+      if (results.length === 0) {
+        dropdown.innerHTML = `<div class="p-4 text-xs text-stone-400 text-center">No codex entries found for "${esc(state.searchQuery)}".</div>`;
+      } else {
+        dropdown.innerHTML = results.slice(0, 14).map(r => `
+          <button
+            type="button"
+            data-search-action="${r.action}"
+            data-search-id="${esc(r.id)}"
+            data-search-status="${esc(r.status || '')}"
+            class="w-full text-left px-3.5 py-2.5 hover:bg-amber-500/10 transition flex items-center justify-between gap-2"
+          >
+            <div class="min-w-0">
+              <div class="text-sm text-stone-100 font-medium truncate">${esc(r.title)}</div>
+              <div class="text-[11px] text-stone-400 truncate">${esc(r.sub)}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-stone-800 text-amber-300 shrink-0">${esc(r.type)}</span>
+          </button>
+        `).join('');
+      }
+
+      dropdown.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // MAIN RENDER LOOP
+    // =========================================================================
+    function render() {
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === state.activeTab;
+        btn.classList.toggle('nav-tab-active', isActive);
+      });
+
+      const s14Btn = document.getElementById('s14-filter-btn');
+      document.getElementById('s14-count-pill').textContent = String(S14_TOTAL);
+      if (state.onlyUpdatedS14) {
+        s14Btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition shrink-0 bg-red-900/60 border-red-400 text-red-100 shadow-md';
+      } else {
+        s14Btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition shrink-0 bg-[#1a1713] border-red-500/30 text-red-300 hover:bg-red-950/40';
+      }
+
+      document.getElementById('reminders-count-badge').textContent = String(REMINDERS.length + state.playerNotes.length);
+
+      const main = document.getElementById('app-main');
+      if (state.activeTab === 'quests') main.innerHTML = renderQuestsTab();
+      else if (state.activeTab === 'npcs') main.innerHTML = renderNpcsTab();
+      else if (state.activeTab === 'handouts') main.innerHTML = renderHandoutsTab();
+      else if (state.activeTab === 'lore') main.innerHTML = renderLoreTab();
+      else if (state.activeTab === 'bestiary') main.innerHTML = renderBestiaryTab();
+      else if (state.activeTab === 'chronicles') main.innerHTML = renderChroniclesTab();
+      else if (state.activeTab === 'reminders') main.innerHTML = renderRemindersTab();
+
+      renderModal();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // EVENT DELEGATION & HANDLERS
+    // =========================================================================
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button, [data-open-handout]');
+      if (!target) {
+        const searchWrap = e.target.closest('#global-search-input, #search-results-dropdown');
+        if (!searchWrap) {
+          document.getElementById('search-results-dropdown').classList.add('hidden');
+        }
+        if (e.target.id === 'handout-modal') {
+          state.modalHandoutId = null;
+          renderModal();
+        }
+        return;
+      }
+
+      if (target.hasAttribute('data-tab')) {
+        state.activeTab = target.getAttribute('data-tab');
+        render();
+        return;
+      }
+
+      if (target.id === 's14-filter-btn') {
+        state.onlyUpdatedS14 = !state.onlyUpdatedS14;
+        render();
+        return;
+      }
+
+      if (target.id === 'clear-search-btn') {
+        state.searchQuery = '';
+        document.getElementById('global-search-input').value = '';
+        renderSearchDropdown();
+        return;
+      }
+
+      if (target.hasAttribute('data-search-action')) {
+        const action = target.getAttribute('data-search-action');
+        const id = target.getAttribute('data-search-id');
+        const status = target.getAttribute('data-search-status');
+        state.onlyUpdatedS14 = false;
+        state.searchQuery = '';
+        document.getElementById('global-search-input').value = '';
+        document.getElementById('search-results-dropdown').classList.add('hidden');
+
+        if (action === 'quest') {
+          state.activeTab = 'quests';
+          state.questFilter = status || 'active';
+          state.selectedQuestId = id;
+        } else if (action === 'mystery') {
+          state.activeTab = 'quests';
+          state.questFilter = 'mysteries';
+          state.selectedMysteryId = id;
+        } else if (action === 'npc') {
+          state.activeTab = 'npcs';
+          state.npcRegion = 'all';
+          state.selectedNpcId = id;
+        } else if (action === 'handout') {
+          state.activeTab = 'handouts';
+          state.modalHandoutId = id;
+        } else if (action === 'bestiary') {
+          state.activeTab = 'bestiary';
+          state.bestiaryFilter = status || 'encountered';
+          state.selectedBestiaryId = id;
+        } else if (action === 'pc') {
+          state.activeTab = 'chronicles';
+          state.selectedPcId = id;
+        } else if (action === 'lore') {
+          state.activeTab = 'lore';
+          state.loreSubTab = 'timeline';
+        }
+        render();
+        return;
+      }
+
+      if (target.hasAttribute('data-quest-filter')) {
+        state.questFilter = target.getAttribute('data-quest-filter');
+        render();
+        return;
+      }
+      if (target.hasAttribute('data-select-quest')) {
+        state.selectedQuestId = target.getAttribute('data-select-quest');
+        render();
+        return;
+      }
+      if (target.hasAttribute('data-select-mystery')) {
+        state.selectedMysteryId = target.getAttribute('data-select-mystery');
+        render();
+        return;
+      }
+
+      if (target.hasAttribute('data-npc-region')) {
+        state.npcRegion = target.getAttribute('data-npc-region');
+        render();
+        return;
+      }
+      if (target.hasAttribute('data-select-npc')) {
+        state.selectedNpcId = target.getAttribute('data-select-npc');
+        render();
+        return;
+      }
+
+      if (target.hasAttribute('data-select-pc')) {
+        state.selectedPcId = target.getAttribute('data-select-pc');
+        render();
+        return;
+      }
+
+      if (target.hasAttribute('data-jump-maps')) {
+        state.activeTab = 'handouts';
+        state.handoutCategory = 'maps';
+        render();
+        return;
+      }
+
+      if (target.hasAttribute('data-handout-cat')) {
+        state.handoutCategory = target.getAttribute('data-handout-cat');
+        render();
+        return;
+      }
+      if (target.hasAttribute('data-open-handout')) {
+        state.modalHandoutId = target.getAttribute('data-open-handout');
+        renderModal();
+        return;
+      }
+      if (target.id === 'close-modal-btn' || target.id === 'close-modal-footer-btn') {
+        state.modalHandoutId = null;
+        renderModal();
+        return;
+      }
+
+      if (target.hasAttribute('data-lore-sub')) {
+        state.loreSubTab = target.getAttribute('data-lore-sub');
+        render();
+        return;
+      }
+
+      if (target.hasAttribute('data-bestiary-filter')) {
+        state.bestiaryFilter = target.getAttribute('data-bestiary-filter');
+        render();
+        return;
+      }
+      if (target.hasAttribute('data-select-bestiary')) {
+        state.selectedBestiaryId = target.getAttribute('data-select-bestiary');
+        render();
+        return;
+      }
+
+      if (target.hasAttribute('data-reminders-sub')) {
+        state.remindersSubTab = target.getAttribute('data-reminders-sub');
+        render();
+        return;
+      }
+      if (target.hasAttribute('data-notes-filter')) {
+        state.notesFilter = target.getAttribute('data-notes-filter');
+        render();
+        return;
+      }
+      if (target.hasAttribute('data-delete-note')) {
+        const id = target.getAttribute('data-delete-note');
+        state.playerNotes = state.playerNotes.filter(n => n.id !== id);
+        saveNotes(state.playerNotes);
+        showToast('Field note removed');
+        render();
+        return;
+      }
+    });
+
+    document.addEventListener('submit', (e) => {
+      if (e.target.id === 'add-note-form') {
+        e.preventDefault();
+        const titleEl = document.getElementById('note-title');
+        const catEl = document.getElementById('note-category');
+        const bodyEl = document.getElementById('note-body');
+        const title = titleEl.value.trim();
+        const body = bodyEl.value.trim();
+        if (!title || !body) return;
+
+        const now = new Date();
+        const timestamp = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+        state.playerNotes.unshift({
+          id: 'note-' + Date.now(),
+          title,
+          category: catEl.value,
+          body,
+          createdAt: timestamp
+        });
+        saveNotes(state.playerNotes);
+        showToast('Field note saved');
+        render();
+      }
+    });
+
+    const searchInput = document.getElementById('global-search-input');
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderSearchDropdown();
+    });
+    searchInput.addEventListener('focus', () => {
+      if (state.searchQuery.trim()) renderSearchDropdown();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (state.modalHandoutId) {
+          state.modalHandoutId = null;
+          renderModal();
+        } else {
+          document.getElementById('search-results-dropdown').classList.add('hidden');
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
